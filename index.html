@@ -1,0 +1,896 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ReQue — Design system and screens</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<style>
+:root{
+  --shell:#F3F3F1; --panel:#FFFFFF; --tile:#F5F5F3; --tile-2:#EDEDEA; --hover:#EFEFEC;
+  --line:#E8E8E5; --line-2:#DCDCD8;
+  --ink:#0B0B0A; --ink-2:#3A3936; --mute:#76746E; --faint:#A9A7A1;
+  --ok:#17803D; --ok-bg:#E9F5EC; --bad:#C0352B; --bad-bg:#FBECEA;
+  --warn:#A85A07; --warn-bg:#FCF1DF; --info:#2E5AD0; --info-bg:#ECF0FC;
+  --veg:#1E8E3E; --nonveg:#B3261E;
+  --r-tile:18px; --r-card:14px; --r-ctl:10px;
+  --sans:'Geist',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'Geist Mono',ui-monospace,monospace;
+  --serif:'Instrument Serif',Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font:14px/1.45 var(--sans);color:var(--ink);background:var(--shell);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit;text-decoration:none}
+svg.lucide{width:16px;height:16px;stroke-width:1.75;flex:none}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:6px}
+
+/* ---------- shell ---------- */
+.app{display:grid;grid-template-columns:248px minmax(0,1fr);height:100vh}
+.side{display:flex;flex-direction:column;padding:16px 12px 12px;gap:4px;overflow:auto}
+.brand{display:flex;align-items:center;gap:9px;padding:4px 8px 14px;font-weight:600;font-size:17px;letter-spacing:-.02em}
+.brand-mark{width:28px;height:28px;border-radius:8px;background:var(--ink);color:#fff;display:grid;place-items:center;font:500 15px var(--serif);font-size:18px}
+.switcher{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:var(--panel);border:1px solid var(--line);text-align:left;width:100%}
+.switcher .logo{width:30px;height:30px;border-radius:8px;background:#F6E7C8;color:#7A4B0A;display:grid;place-items:center;font-weight:600;font-size:12px}
+.switcher b{display:block;font-weight:500;font-size:13px}
+.switcher small{display:block;color:var(--mute);font-size:12px}
+.switcher .lucide{margin-left:auto;color:var(--faint)}
+.search{display:flex;white-space:nowrap;align-items:center;gap:8px;margin:10px 0 6px;padding:7px 10px;border-radius:10px;background:var(--panel);border:1px solid var(--line);color:var(--faint);font-size:13px}
+.kbd{margin-left:auto;font:11px var(--mono);border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:var(--mute);background:var(--tile)}
+.nav-group{margin-top:14px}
+.nav-label{display:flex;justify-content:space-between;padding:0 10px 6px;font-size:11.5px;color:var(--faint);font-weight:500}
+.nav-item{display:flex;align-items:center;gap:10px;width:100%;padding:7px 10px;border-radius:9px;color:var(--ink-2);font-size:13.5px;text-align:left}
+.nav-item:hover{background:var(--hover)}
+.nav-item.on{background:var(--panel);color:var(--ink);font-weight:500;box-shadow:0 0 0 1px var(--line)}
+.nav-item .count{margin-left:auto;font-size:11.5px;color:var(--mute);font-variant-numeric:tabular-nums}
+.nav-item .count.hot{background:var(--ink);color:#fff;border-radius:99px;padding:0 7px;line-height:18px}
+.nav-sub{margin:2px 0 4px 26px;border-left:1px solid var(--line-2);padding-left:8px;display:flex;flex-direction:column}
+.nav-sub button{display:flex;justify-content:space-between;padding:4px 8px;color:var(--mute);font-size:13px;border-radius:7px;text-align:left}
+.nav-sub button:hover{color:var(--ink);background:var(--hover)}
+.nav-sub button.on{color:var(--ink)}
+.nav-sub button.on::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--ink);position:absolute;margin:7px 0 0 -15px}
+.side-foot{margin-top:auto;padding-top:14px;display:flex;flex-direction:column;gap:10px}
+.remind{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}
+.remind-h{display:flex;align-items:center;gap:8px;font-weight:500;font-size:13px}
+.remind-h .ico{width:26px;height:26px;border-radius:8px;background:var(--warn-bg);color:var(--warn);display:grid;place-items:center}
+.remind p{color:var(--mute);font-size:12.5px;margin:6px 0 10px}
+.me{display:flex;align-items:center;gap:10px;padding:6px 8px}
+.me b{font-weight:500;font-size:13px;display:block}.me small{color:var(--mute);font-size:12px}
+
+.main{margin:10px 10px 10px 0;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:auto;position:relative}
+.topbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:12px 28px;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.crumbs{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:13px}
+.crumbs b{color:var(--ink);font-weight:500}
+.topbar .grow{flex:1}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--mute)}
+.dot{width:7px;height:7px;border-radius:50%;background:currentColor;display:inline-block;flex:none}
+.live .dot{color:var(--ok);box-shadow:0 0 0 3px var(--ok-bg)}
+.page{padding:26px 28px 56px;max-width:1480px}
+
+/* ---------- type ---------- */
+.ph{display:flex;align-items:flex-end;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.ph h1{font:400 38px/1.05 var(--serif);letter-spacing:-.01em}
+.ph p{color:var(--mute);margin-top:6px;font-size:14px}
+.ph .acts{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.h2{font:400 24px/1.1 var(--serif);letter-spacing:-.005em}
+.h3{font-weight:500;font-size:14px}
+.sub{color:var(--mute);font-size:12.5px}
+.muted{color:var(--mute)}.faint{color:var(--faint)}
+.mono{font-family:var(--mono);font-size:12.5px}
+.num{font-variant-numeric:tabular-nums}
+.big{font-size:28px;font-weight:500;letter-spacing:-.02em;line-height:1.1}
+.mid{font-size:20px;font-weight:500;letter-spacing:-.015em}
+.up{color:var(--ok)}.down{color:var(--bad)}
+
+/* ---------- controls ---------- */
+.btn{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px;border-radius:99px;font-weight:500;font-size:13.5px;border:1px solid var(--line-2);background:var(--panel);white-space:nowrap}
+.btn:hover{background:var(--tile)}
+.btn.pri{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.pri:hover{background:#2A2926}
+.btn.ghost{border-color:transparent;background:transparent}.btn.ghost:hover{background:var(--hover)}
+.btn.sm{height:30px;padding:0 11px;font-size:12.5px}
+.btn.block{width:100%;justify-content:center;height:44px;font-size:14px}
+.btn.danger{color:var(--bad)}
+.icon-btn{width:32px;height:32px;border-radius:9px;display:inline-grid;place-items:center;color:var(--mute)}
+.icon-btn:hover{background:var(--hover);color:var(--ink)}
+.seg{display:inline-flex;background:var(--tile);border-radius:11px;padding:3px;gap:2px}
+.seg button{height:30px;padding:0 12px;border-radius:8px;color:var(--mute);font-weight:500;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.seg button.on{background:var(--panel);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.06),0 0 0 1px var(--line)}
+.seg button .n{font-size:11.5px;color:var(--faint)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:99px;border:1px solid var(--line-2);font-size:13px;color:var(--ink-2);background:var(--panel)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip .n{color:var(--faint);font-size:12px}.chip.on .n{color:#ffffffa0}
+.pill{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px;border-radius:99px;font-size:12px;font-weight:500;white-space:nowrap;background:var(--tile);color:var(--ink-2)}
+.pill.ok{background:var(--ok-bg);color:var(--ok)}.pill.bad{background:var(--bad-bg);color:var(--bad)}
+.pill.warn{background:var(--warn-bg);color:var(--warn)}.pill.info{background:var(--info-bg);color:var(--info)}
+.pill.ink{background:var(--ink);color:#fff}
+.status{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--ink-2);white-space:nowrap}
+.status .dot{width:7px;height:7px}
+.s-ok .dot{color:var(--ok)}.s-bad .dot{color:var(--bad)}.s-warn .dot{color:#D98A1C}.s-off .dot{color:var(--faint)}.s-info .dot{color:var(--info)}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:12.5px;color:var(--mute);font-weight:500}
+.input{height:40px;border:1px solid var(--line-2);border-radius:var(--r-ctl);padding:0 12px;background:var(--panel);width:100%}
+.input:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px #0b0b0a14}
+textarea.input{height:auto;padding:10px 12px;resize:vertical}
+.searchbox{display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:99px;background:var(--tile);color:var(--faint);min-width:240px;font-size:13px}
+.searchbox input{border:0;background:transparent;outline:none;flex:1;color:var(--ink)}
+.toggle{width:34px;height:20px;border-radius:99px;background:var(--line-2);position:relative;flex:none;transition:background .2s}
+.toggle::after{content:'';position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:transform .2s}
+.toggle.on{background:var(--ink)}.toggle.on::after{transform:translateX(14px)}
+.hint{font-size:12px;color:var(--faint)}
+.veg{width:12px;height:12px;border:1.5px solid var(--veg);border-radius:2px;display:inline-grid;place-items:center;flex:none}
+.veg::after{content:'';width:5px;height:5px;border-radius:50%;background:var(--veg)}
+.veg.nv{border-color:var(--nonveg)}.veg.nv::after{background:var(--nonveg)}
+
+/* ---------- surfaces ---------- */
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.tile{background:var(--tile);border-radius:var(--r-tile);padding:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-tile);padding:18px}
+.card-h{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.card-h .acts{margin-left:auto;display:flex;gap:6px;align-items:center}
+.kpi{display:flex;flex-direction:column;gap:4px;min-height:132px}
+.kpi .lbl{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:13px}
+.kpi .lbl .lucide{color:var(--faint)}
+.kpi .foot{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:8px;font-size:12.5px}
+.delta{display:inline-flex;align-items:center;gap:3px;font-weight:500;font-size:12.5px}
+.delta .lucide{width:14px;height:14px}
+.sep{height:1px;background:var(--line);margin:14px 0}
+.row{display:flex;align-items:center;gap:10px}
+.between{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.stack{display:flex;flex-direction:column}
+.gap4{gap:4px}.gap8{gap:8px}.gap12{gap:12px}.gap16{gap:16px}
+.mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}.mt24{margin-top:24px}.mb8{margin-bottom:8px}.mb16{margin-bottom:16px}
+.section-t{display:flex;align-items:baseline;gap:12px;margin:30px 0 14px}
+.section-t .sub{margin-left:auto}
+
+/* ---------- tables ---------- */
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{font-weight:500;font-size:12px;color:var(--mute);text-align:left;padding:0 12px 10px;white-space:nowrap}
+.tbl td{padding:12px;border-top:1px solid var(--line);vertical-align:middle}
+.tbl tr:hover td{background:#FAFAF8}
+.tbl .r{text-align:right}
+.tbl td.r{font-variant-numeric:tabular-nums}
+.tbl tr.sel td{background:var(--tile)}
+.who{display:flex;align-items:center;gap:10px}
+.av{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;font-weight:500;flex:none}
+.av.lg{width:36px;height:36px;font-size:13px}
+
+/* ---------- lists ---------- */
+.list-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.list-row:first-child{border-top:0}
+.bar{height:6px;border-radius:99px;background:var(--tile-2);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--ink)}
+.stackbar{display:flex;height:10px;border-radius:99px;overflow:hidden;gap:2px}
+.stackbar i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--ink-2)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:8px;height:8px;border-radius:2px;display:inline-block}
+
+/* ---------- drawer, menu, toast ---------- */
+.scrim{position:fixed;inset:0;background:rgba(20,20,18,.18);opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:10px;right:10px;bottom:10px;width:440px;max-width:calc(100vw - 20px);background:var(--panel);border-radius:18px;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.14);z-index:41;transform:translateX(110%);transition:transform .28s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.drawer-h{display:flex;align-items:center;gap:10px;padding:18px 20px;border-bottom:1px solid var(--line)}
+.drawer-h .h2{font-size:24px}
+.drawer-b{padding:20px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:16px}
+.drawer-f{padding:16px 20px;border-top:1px solid var(--line);display:flex;gap:8px}
+.toast{position:fixed;left:50%;bottom:76px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:99px;font-size:13px;opacity:0;transition:.25s;z-index:60;display:flex;gap:8px;align-items:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.preview{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:6px;background:var(--ink);color:#fff;border-radius:99px;padding:5px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.preview span{font-size:12px;color:#ffffff90;padding:0 8px 0 10px}
+.preview button{height:30px;padding:0 12px;border-radius:99px;font-size:12.5px;color:#ffffffc0;font-weight:500}
+.preview button.on{background:#fff;color:var(--ink)}
+
+/* ---------- screen specifics ---------- */
+.qa{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:14px;border-radius:16px;background:var(--tile);text-align:left;min-height:104px;transition:background .15s}
+.qa:hover{background:var(--tile-2)}
+.qa .ico{width:34px;height:34px;border-radius:10px;background:var(--panel);display:grid;place-items:center}
+.qa b{font-weight:500;font-size:13.5px;display:block}.qa small{color:var(--mute);font-size:12px}
+.floor-mini{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.fm{aspect-ratio:1.15;min-width:0;overflow:hidden;white-space:nowrap;border-radius:10px;display:flex;flex-direction:column;justify-content:space-between;padding:7px 8px;font-size:12px;font-weight:500;background:var(--tile)}
+.fm small{font-weight:400;font-size:10.5px;overflow:hidden;text-overflow:ellipsis;color:var(--mute)}
+.fm.occ{background:var(--ink);color:#fff}.fm.occ small{color:#ffffff99}
+.fm.bil{background:var(--warn-bg);color:var(--warn)}.fm.bil small{color:#A85A07aa}
+.fm.off{background:repeating-linear-gradient(135deg,var(--tile) 0 6px,var(--tile-2) 6px 7px);color:var(--faint)}
+
+.split{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:18px;align-items:start}
+.sticky{position:sticky;top:76px}
+.ttile{border-radius:16px;padding:14px;background:var(--tile);display:flex;flex-direction:column;gap:6px;text-align:left;min-height:118px;border:1.5px solid transparent;transition:.15s}
+.ttile:hover{background:var(--tile-2)}
+.ttile.sel{border-color:var(--ink);background:var(--panel)}
+.ttile .t{font-size:22px;font-weight:500;letter-spacing:-.02em}
+.ttile.occ{background:var(--panel);border-color:var(--line)}
+.ttile.occ.sel{border-color:var(--ink)}
+.ttile.off{opacity:.55}
+.ttile .meter{height:4px;border-radius:99px;background:var(--tile-2);overflow:hidden;margin-top:auto}
+.ttile .meter i{display:block;height:100%;background:var(--ink)}
+
+.kcol{background:var(--tile);border-radius:var(--r-tile);padding:12px;display:flex;flex-direction:column;gap:10px;min-height:400px}
+.kcol-h{display:flex;align-items:center;gap:8px;padding:4px 4px 2px;font-weight:500}
+.kcol-h .n{color:var(--mute);font-weight:400}
+.ticket{background:var(--panel);border-radius:14px;padding:14px;border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.ticket .items{font-size:13px;display:flex;flex-direction:column;gap:3px}
+.ticket .items div{display:flex;gap:8px}
+.ticket .items .q{font-family:var(--mono);font-size:12px;color:var(--mute);min-width:22px}
+.age{font-family:var(--mono);font-size:12px}
+.age.late{color:var(--bad)}
+
+.dish{background:var(--tile);border-radius:var(--r-tile);padding:12px;display:flex;flex-direction:column;gap:10px;text-align:left}
+.dish .img{aspect-ratio:1.45;border-radius:12px;background:var(--tile-2);display:grid;place-items:center;color:var(--ink-2);position:relative}
+.dish .img .lucide{width:38px;height:38px;stroke-width:1.1}
+.dish .img .tag{position:absolute;left:8px;top:8px}
+.dish .img .tr{position:absolute;right:8px;top:8px}
+.dish .meta{display:flex;align-items:flex-end;gap:8px;padding:0 4px 2px}
+.dish .meta b{font-weight:500;display:block;font-size:14px}
+.dish .meta small{color:var(--mute);font-size:13px}
+.add{margin-left:auto;height:32px;min-width:32px;padding:0 10px;border-radius:9px;background:var(--panel);font-weight:500;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.add:hover{background:var(--ink);color:#fff}
+.add.has{background:var(--ink);color:#fff}
+.dish.off .img{opacity:.45}
+.pos .dish .img{aspect-ratio:2.4}.pos .dish .img .lucide{width:28px;height:28px}
+
+.bag{background:var(--tile);border-radius:var(--r-tile);padding:18px;display:flex;flex-direction:column;gap:14px}
+.bag-line{display:flex;align-items:center;gap:10px;padding:10px;background:var(--panel);border-radius:12px}
+.qty{display:inline-flex;align-items:center;background:var(--tile);border-radius:8px}
+.qty button{width:26px;height:26px;display:grid;place-items:center;color:var(--mute)}
+.qty button:hover{color:var(--ink)}
+.qty span{min-width:18px;text-align:center;font-size:13px;font-weight:500}
+.sumline{display:flex;justify-content:space-between;font-size:13px;color:var(--ink-2)}
+.total{display:flex;justify-content:space-between;align-items:baseline}
+.total b{font-size:30px;font-weight:500;letter-spacing:-.02em}
+
+.receipt{background:#fff;border:1px solid var(--line);border-radius:6px;padding:22px 20px;font:12px/1.55 var(--mono);color:#222;box-shadow:0 1px 0 var(--line),0 10px 30px rgba(0,0,0,.05);max-width:320px;margin:0 auto}
+.receipt .c{text-align:center}
+.receipt hr{border:0;border-top:1px dashed #bbb;margin:10px 0}
+.receipt .ln{display:flex;justify-content:space-between;gap:8px}
+.receipt .tt{font-size:15px;font-weight:500}
+
+.heat{display:grid;gap:3px}
+.heat i{display:block;border-radius:4px;aspect-ratio:1.6}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal div{border-radius:10px;padding:7px 8px;min-height:62px;display:flex;flex-direction:column;justify-content:space-between;font-size:11.5px}
+.cal .d{color:var(--mute)}
+.qr{display:block;image-rendering:pixelated}
+.poster{border-radius:20px;padding:28px 24px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.drop{border:1.5px dashed var(--line-2);border-radius:var(--r-tile);display:grid;place-items:center;color:var(--mute);min-height:150px;text-align:center;gap:6px}
+.steps{display:flex;gap:8px}
+.steps div{flex:1;height:4px;border-radius:99px;background:var(--tile-2)}
+.steps div.on{background:var(--ink)}
+.plan{border:1.5px solid var(--line);border-radius:16px;padding:16px;text-align:left;display:flex;flex-direction:column;gap:6px}
+.plan.on{border-color:var(--ink)}
+.empty{padding:40px;text-align:center;color:var(--mute)}
+.gallery-card{border-radius:16px;background:var(--tile);padding:16px;display:flex;flex-direction:column;gap:6px;text-align:left;transition:.15s}
+.gallery-card:hover{background:var(--tile-2)}
+.gallery-card .ico{width:34px;height:34px;border-radius:10px;background:var(--panel);display:grid;place-items:center;margin-bottom:6px}
+.auth{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:10px;padding:10px}
+.auth-l{background:var(--panel);border-radius:18px;border:1px solid var(--line);display:flex;flex-direction:column;padding:28px 40px}
+.auth-r{background:var(--tile-2);border-radius:18px;overflow:hidden;position:relative;display:grid;place-items:center}
+.swatch{height:56px;border-radius:12px}
+@media (max-width:1180px){.g5{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:1fr}}
+@media (max-width:860px){.app{grid-template-columns:1fr}.side{display:none}.main{margin:0;border-radius:0}.g3,.g2{grid-template-columns:1fr}.auth{grid-template-columns:1fr}.auth-r{display:none}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<div class="scrim" id="scrim" onclick="closeDrawer()"></div>
+<aside class="drawer" id="drawer" aria-modal="true" role="dialog"></aside>
+<div class="toast" id="toast"></div>
+<nav class="preview" id="preview"></nav>
+<script>
+/* =====================================================================
+   ReQue redesign — sample data (fictional; no production data)
+   ===================================================================== */
+const R = {name:'Saffron Table', initials:'ST'};
+const BRANCHES = [
+  {id:'ind', name:'Indiranagar', addr:'12th Main Rd, Indiranagar, Bengaluru 560038', phone:'+91 80 4000 1201', status:'live', tables:18, staff:6, sales:48260, covers:142, gstin:'29ABCDE1234F1Z5'},
+  {id:'kor', name:'Koramangala', addr:'80 Feet Rd, 4th Block, Koramangala, Bengaluru 560034', phone:'+91 80 4000 1202', status:'live', tables:12, staff:4, sales:31480, covers:96, gstin:'29ABCDE1234F1Z5'},
+  {id:'hsr', name:'HSR Layout', addr:'27th Main, Sector 1, HSR Layout, Bengaluru 560102', phone:'+91 80 4000 1203', status:'setup', tables:0, staff:1, sales:0, covers:0, gstin:''},
+];
+const ME = {admin:{name:'Arjun Menon', role:'Owner', ini:'AM'}, staff:{name:'Meera Iyer', role:'Floor staff', ini:'MI'}, superadmin:{name:'Rohan Das', role:'ReQue ops', ini:'RD'}};
+
+const TABLES = [
+  ['T1','Main',4,'occ',3,42,1240,'Ananya'],['T2','Main',2,'free'],['T3','Main',4,'bil',4,68,2180,'Rahul'],['T4','Main',6,'occ',5,18,640,'Walk-in'],
+  ['T5','Main',2,'free'],['T6','Main',4,'free'],['T7','Main',4,'occ',2,75,980,'Walk-in'],['T8','Main',8,'free'],
+  ['R1','Terrace',4,'free'],['R2','Terrace',4,'occ',4,31,1560,'Priya'],['R3','Terrace',2,'free'],['R4','Terrace',6,'free'],
+  ['R5','Terrace',4,'off'],['R6','Terrace',2,'free'],['B1','Bar',2,'occ',2,12,360,'Walk-in'],['B2','Bar',2,'free'],['B3','Bar',2,'free'],['B4','Bar',2,'free'],
+].map(([label,floor,seats,status,party,mins,amount,guest])=>({label,floor,seats,status,party,mins,amount,guest}));
+
+const CATS = [
+  {id:'coffee', name:'Coffee and tea', icon:'coffee'},{id:'breakfast', name:'Breakfast', icon:'croissant'},
+  {id:'starters', name:'Starters', icon:'drumstick'},{id:'mains', name:'Mains', icon:'soup'},
+  {id:'biryani', name:'Biryani', icon:'cooking-pot'},{id:'sandwich', name:'Sandwiches', icon:'sandwich'},
+  {id:'dessert', name:'Desserts', icon:'cake-slice'},{id:'coolers', name:'Coolers', icon:'cup-soda'},
+];
+const DISHES = [
+ ['Filter coffee','coffee',1,60,94],['Masala chai','coffee',1,40,88],['Cold coffee','coffee',1,140,31],['Cappuccino','coffee',1,160,22],
+ ['Ghee roast dosa','breakfast',1,140,26],['Idli vada','breakfast',1,90,34],['Masala omelette','breakfast',0,120,12],['Poha','breakfast',1,80,9],
+ ['Paneer tikka','starters',1,260,18],['Chicken 65','starters',0,280,24],['Crispy corn','starters',1,190,11],['Fish fry','starters',0,340,7,false],
+ ['Butter chicken','mains',0,360,21],['Dal makhani','mains',1,240,16],['Paneer butter masala','mains',1,290,14],['Malabar parotta','mains',1,45,58],
+ ['Chicken dum biryani','biryani',0,320,37],['Veg biryani','biryani',1,240,12],['Mutton biryani','biryani',0,420,9],['Egg biryani','biryani',0,260,6],
+ ['Club sandwich','sandwich',0,220,10],['Bombay masala toast','sandwich',1,150,15],['Paneer wrap','sandwich',1,180,8],
+ ['Gulab jamun','dessert',1,90,19],['Pistachio kunafa','dessert',1,220,14],['Brownie with ice cream','dessert',1,190,12],
+ ['Fresh lime soda','coolers',1,80,27],['Mango lassi','coolers',1,120,23],['Watermelon juice','coolers',1,110,9],['Blue lagoon mojito','coolers',1,150,13],
+].map(([name,cat,veg,price,sold,active=true],i)=>({id:i,name,cat,veg:!!veg,price,sold,active}));
+
+const ORDERS = [
+  {id:'K-2041',where:'T4',guest:'Walk-in',mins:2,stage:'new',items:[[2,'Masala chai'],[1,'Ghee roast dosa'],[2,'Idli vada']],note:'Less spicy'},
+  {id:'K-2040',where:'B1',guest:'Walk-in',mins:4,stage:'new',items:[[2,'Fresh lime soda'],[1,'Crispy corn']]},
+  {id:'K-2039',where:'Counter',guest:'Token 17',mins:6,stage:'new',items:[[1,'Chicken dum biryani'],[1,'Mango lassi']],takeaway:true},
+  {id:'K-2037',where:'R2',guest:'Priya',mins:11,stage:'kitchen',items:[[1,'Butter chicken'],[4,'Malabar parotta'],[1,'Dal makhani']]},
+  {id:'K-2036',where:'T1',guest:'Ananya',mins:14,stage:'kitchen',items:[[1,'Paneer tikka'],[2,'Cold coffee']]},
+  {id:'K-2033',where:'T7',guest:'Walk-in',mins:23,stage:'kitchen',items:[[1,'Mutton biryani'],[1,'Raita']],late:true},
+  {id:'K-2035',where:'T1',guest:'Ananya',mins:16,stage:'ready',items:[[1,'Chicken 65']]},
+  {id:'K-2032',where:'Counter',guest:'Token 15',mins:19,stage:'ready',items:[[2,'Club sandwich'],[1,'Watermelon juice']],takeaway:true},
+  {id:'K-2030',where:'T3',guest:'Rahul',mins:41,stage:'served',items:[[2,'Chicken dum biryani'],[1,'Gulab jamun'],[3,'Fresh lime soda']]},
+  {id:'K-2029',where:'R2',guest:'Priya',mins:30,stage:'served',items:[[2,'Filter coffee'],[1,'Crispy corn']]},
+];
+
+const STAFF_NAMES = ['Meera Iyer','Kiran Rao','Fatima Shaikh','Vikram Nair','Divya Pillai','Sanjay Kumar'];
+const INVOICES = [
+  ['0112','21:48','T3','dine_in','Rahul S.','Meera Iyer','upi',2180,'unpaid'],
+  ['0111','21:41','Counter','takeaway','Token 16','Kiran Rao','cash',460,'paid'],
+  ['0110','21:32','R1','dine_in','Sneha P.','Meera Iyer','card',1890,'paid'],
+  ['0109','21:20','T6','dine_in','Walk-in','Fatima Shaikh','upi',1320,'paid'],
+  ['0108','21:05','Counter','takeaway','Token 14','Kiran Rao','upi',380,'paid'],
+  ['0107','20:52','T2','dine_in','Arvind K.','Meera Iyer','upi',740,'partial'],
+  ['0106','20:40','B3','dine_in','Walk-in','Fatima Shaikh','cash',520,'paid'],
+  ['0105','20:31','T8','dine_in','Iyer family','Meera Iyer','card',4260,'paid'],
+  ['0104','20:12','Counter','takeaway','Token 12','Kiran Rao','upi',290,'paid'],
+  ['0103','19:58','R4','dine_in','Walk-in','Fatima Shaikh','upi',2650,'paid'],
+  ['0102','19:44','T5','dine_in','Nikhil M.','Meera Iyer','cash',610,'paid'],
+  ['0101','19:30','Counter','takeaway','Token 11','Kiran Rao','upi',180,'voided'],
+  ['0100','19:16','B2','dine_in','Walk-in','Fatima Shaikh','upi',830,'paid'],
+  ['0099','19:02','T1','dine_in','Walk-in','Meera Iyer','upi',1460,'paid'],
+].map(([n,time,where,type,cust,by,method,amt,status])=>({no:'INV-1129-'+n,time,where,type,cust,by,method,amt,status}));
+
+const PCATS = {vegetables:['Vegetables','#3F8F4E'],dairy:['Dairy','#4F7BD6'],meat:['Meat and poultry','#C0503F'],grocery:['Grocery','#C98A2B'],gas:['Fuel and gas','#8A6FD1'],wages:['Wages','#3A3936'],other:['Other','#A9A7A1']};
+const PURCHASES = [
+  ['Onions','vegetables',10,'kg',38,'Green Basket','paid'],['Tomatoes','vegetables',8,'kg',42,'Green Basket','paid'],
+  ['Coriander and mint','vegetables',2,'kg',90,'Green Basket','paid'],['Full cream milk','dairy',24,'l',58,'Nandini Depot','pending'],
+  ['Paneer','dairy',4,'kg',380,'Nandini Depot','pending'],['Curd','dairy',6,'kg',70,'Nandini Depot','paid'],
+  ['Chicken (curry cut)','meat',12,'kg',240,'Fresh Cuts','pending'],['Mutton','meat',3,'kg',780,'Fresh Cuts','paid'],
+  ['Basmati rice 25 kg','grocery',1,'pack',2450,'Metro Wholesale','paid'],['Sunflower oil 15 l','grocery',1,'pack',2100,'Metro Wholesale','paid'],
+  ['Commercial LPG','gas',1,'pc',1780,'Indane Agency','paid'],['Daily wage — kitchen helper','wages',1,'pc',800,'—','paid'],
+].map(([item,cat,qty,unit,rate,vendor,status],i)=>({id:i,item,cat,qty,unit,rate,amt:qty*rate,vendor,status}));
+const BUY_AGAIN = [['Full cream milk','dairy',58,'l',24],['Onions','vegetables',38,'kg',10],['Chicken (curry cut)','meat',240,'kg',12],['Paneer','dairy',380,'kg',4],['Tomatoes','vegetables',42,'kg',8],['Commercial LPG','gas',1780,'pc',1],['Basmati rice 25 kg','grocery',2450,'pack',1]];
+const VENDORS = [
+  {name:'Fresh Cuts', cat:'Meat and poultry', opening:4200, month:38640, paid:31200, last:'27 Nov', terms:'Weekly'},
+  {name:'Nandini Depot', cat:'Dairy', opening:0, month:21480, paid:17400, last:'28 Nov', terms:'Weekly'},
+  {name:'Metro Wholesale', cat:'Grocery', opening:6500, month:46210, paid:46210, last:'25 Nov', terms:'On delivery'},
+  {name:'Green Basket', cat:'Vegetables', opening:0, month:18930, paid:18930, last:'29 Nov', terms:'Daily'},
+  {name:'Indane Agency', cat:'Fuel and gas', opening:0, month:10680, paid:8900, last:'20 Nov', terms:'Monthly'},
+].map(v=>({...v,due:v.opening+v.month-v.paid}));
+
+const STAFF = [
+  {name:'Meera Iyer', phone:'98450 12xxx', role:'Floor staff', branch:'Indiranagar', access:['Tables','Orders','Billing'], last:'Now', on:true},
+  {name:'Kiran Rao', phone:'99860 44xxx', role:'Cashier', branch:'Indiranagar', access:['Billing','Purchases'], last:'Now', on:true},
+  {name:'Fatima Shaikh', phone:'97412 30xxx', role:'Floor staff', branch:'Indiranagar', access:['Tables','Orders','Queue'], last:'12 min ago', on:true},
+  {name:'Vikram Nair', phone:'90080 77xxx', role:'Manager', branch:'All branches', access:['Everything except setup'], last:'2 h ago', on:true},
+  {name:'Divya Pillai', phone:'95381 12xxx', role:'Floor staff', branch:'Koramangala', access:['Tables','Orders'], last:'Yesterday', on:true},
+  {name:'Sanjay Kumar', phone:'81230 98xxx', role:'Kitchen', branch:'Koramangala', access:['Orders'], last:'3 days ago', on:false},
+];
+const QUEUE = [
+  {tok:21,name:'Karthik',party:4,mins:3,src:'qr',state:'waiting',phone:'98xxxx1023'},
+  {tok:20,name:'Aisha',party:2,mins:7,src:'walkin',state:'waiting'},
+  {tok:19,name:'Venkatesh',party:6,mins:12,src:'qr',state:'waiting',note:'Needs high chair'},
+  {tok:18,name:'Lakshmi',party:3,mins:16,src:'qr',state:'called',table:'T6'},
+  {tok:17,name:'Joseph',party:2,mins:21,src:'walkin',state:'called',table:'B2'},
+  {tok:16,name:'Harsha',party:4,mins:28,src:'qr',state:'seated',table:'R2'},
+  {tok:15,name:'Ritu',party:2,mins:34,src:'qr',state:'seated',table:'B1'},
+  {tok:14,name:'Imran',party:5,mins:40,src:'walkin',state:'noshow'},
+];
+const RESTAURANTS = [
+  {name:'Saffron Table', owner:'Arjun Menon', city:'Bengaluru', branches:3, plan:'Queue, tables and billing', status:'active', gmv:79740, since:'Mar 2026'},
+  {name:'Liebe Café', owner:'Devika R.', city:'Kozhikode', branches:1, plan:'Tables and billing', status:'active', gmv:16105, since:'Aug 2026'},
+  {name:'Coastal Curry House', owner:'Nithin P.', city:'Mangaluru', branches:2, plan:'Queue, tables and billing', status:'active', gmv:52310, since:'Jun 2026'},
+  {name:'Bean Theory', owner:'Shreya K.', city:'Pune', branches:1, plan:'Billing only', status:'pending', gmv:0, since:'Today'},
+  {name:'Tandoor Nights', owner:'Gurpreet S.', city:'Delhi', branches:1, plan:'Tables and billing', status:'pending', gmv:0, since:'Yesterday'},
+  {name:'Idli Factory', owner:'Ramesh V.', city:'Chennai', branches:4, plan:'Queue, tables and billing', status:'active', gmv:88420, since:'Jan 2026'},
+  {name:'The Waffle Lab', owner:'Neha J.', city:'Mumbai', branches:1, plan:'Billing only', status:'locked', gmv:0, since:'May 2026'},
+];
+const AUDIT = [
+  ['21:52','Arjun Menon','bill.void','INV-1129-0101','Saffron Table'],['21:40','Rohan Das','package.change','Coastal Curry House','Tables and billing → Full'],
+  ['20:15','Devika R.','menu.update','Liebe coffee','Price 60 → 70'],['19:02','Rohan Das','restaurant.approve','Idli Factory','Approved'],
+  ['18:44','Neha J.','auth.failed','neha@wafflelab.in','3 failed sign-ins'],['17:30','Rohan Das','restaurant.lock','The Waffle Lab','Payment overdue'],
+  ['16:12','Arjun Menon','branch.create','HSR Layout','Saffron Table'],['15:03','Ramesh V.','staff.invite','4 staff','Idli Factory'],
+];
+
+/* deterministic series */
+function rng(seed){let s=seed;return()=>((s=Math.imul(s^s>>>15,1|s)+0x6D2B79F5|0,(s>>>0)%10000)/10000)}
+const rnd = rng(42);
+const DAYS30 = Array.from({length:30},(_,i)=>{const d=new Date(2026,10,i+1);const wk=[0,6].includes(d.getDay())?1.35:d.getDay()===5?1.15:1;return{d,sales:Math.round((30000+rnd()*14000)*wk),exp:Math.round(9000+rnd()*7000),covers:Math.round((90+rnd()*50)*wk)}});
+const HOURS = [9,10,11,12,13,14,15,16,17,18,19,20,21,22];
+const HOURLY = [1200,1850,1400,3900,6200,4800,1900,1600,2300,3400,6100,8300,5800,1100];
+const WEEK_HEAT = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map((d,di)=>({d,v:HOURS.map((h,hi)=>Math.round(HOURLY[hi]*(.6+rnd()*.5)*(di>=4?1.3:1)))}));
+
+/* =====================================================================
+   helpers
+   ===================================================================== */
+const inr=(n,dec=0)=>'₹'+Number(n).toLocaleString('en-IN',{minimumFractionDigits:dec,maximumFractionDigits:dec});
+const k=(n)=>n>=100000?'₹'+(n/100000).toFixed(2)+'L':n>=1000?'₹'+(n/1000).toFixed(1)+'k':'₹'+n;
+const ic=(n,s='')=>`<i data-lucide="${n}" ${s?`style="${s}"`:''}></i>`;
+const esc=(s)=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const AVC=['#F6E7C8:#7A4B0A','#DDEBDD:#2C6B39','#E2E8F8:#2E4F9E','#F6DFDB:#8E3226','#EAE3F6:#5B3E99','#E5E5E1:#3A3936'];
+function av(name,lg){const ini=name.split(' ').map(w=>w[0]).slice(0,2).join('');const [bg,fg]=AVC[[...name].reduce((a,c)=>a+c.charCodeAt(0),0)%AVC.length].split(':');return `<span class="av ${lg?'lg':''}" style="background:${bg};color:${fg}">${ini}</span>`}
+function delta(p,inv){const good=inv?p<0:p>=0;return `<span class="delta ${good?'up':'down'}">${ic(p>=0?'arrow-up-right':'arrow-down-right')}${Math.abs(p)}%</span>`}
+function spark(vals,color='var(--ink)',w=110,h=34){const mx=Math.max(...vals),mn=Math.min(...vals);const pts=vals.map((v,i)=>[i/(vals.length-1)*w,h-3-(v-mn)/(mx-mn||1)*(h-6)]);const d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" fill="none"><path d="${d} L${w} ${h} L0 ${h}Z" fill="${color}" opacity=".07"/><path d="${d}" stroke="${color}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${pts.at(-1)[0]}" cy="${pts.at(-1)[1]}" r="2.6" fill="${color}"/></svg>`}
+function lineChart({a,b,labels,H=230,fmt=k,aName='Sales',bName='Expenses'}){
+  const W=680,pl=44,pb=26,pt=10,iw=W-pl-24,ih=H-pb-pt;const mx=Math.max(...a,...(b||[]))*1.12;
+  const x=i=>pl+i/(a.length-1)*iw,y=v=>pt+ih-(v/mx)*ih;
+  const path=s=>s.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join(' ');
+  let g='';for(let t=0;t<=4;t++){const v=mx/4*t;g+=`<line x1="${pl}" x2="${W-8}" y1="${y(v)}" y2="${y(v)}" stroke="#ECECE9"/><text x="${pl-8}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="#A9A7A1">${fmt(Math.round(v/100)*100)}</text>`}
+  const step=Math.ceil(labels.length/8);labels.forEach((l,i)=>{if(i%step===0||i===labels.length-1)g+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle" font-size="11" fill="#A9A7A1">${l}</text>`});
+  const li=a.length-1;
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block">${g}<path d="${path(a)} L${x(li)} ${pt+ih} L${pl} ${pt+ih}Z" fill="#0B0B0A" opacity=".05"/><path d="${path(a)}" fill="none" stroke="#0B0B0A" stroke-width="2" stroke-linejoin="round"/>${b?`<path d="${path(b)}" fill="none" stroke="#C0503F" stroke-width="1.8" stroke-dasharray="5 5" stroke-linejoin="round"/>`:''}<circle cx="${x(li)}" cy="${y(a[li])}" r="4" fill="#fff" stroke="#0B0B0A" stroke-width="2"/></svg>
+  <div class="legend mt8"><span><i style="background:#0B0B0A"></i>${aName}</span>${b?`<span><i style="background:#C0503F"></i>${bName}</span>`:''}</div>`}
+function vbars(vals,labels,hi=-1,H=150,fmt=k){const mx=Math.max(...vals);return `<div style="display:flex;align-items:flex-end;gap:6px;height:${H}px">${vals.map((v,i)=>`<div title="${labels[i]}: ${fmt(v)}" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end"><div style="width:100%;height:${Math.max(3,v/mx*(H-22))}px;border-radius:6px;background:${i===hi?'var(--ink)':'var(--tile-2)'}"></div><small class="faint" style="font-size:10.5px">${labels[i]}</small></div>`).join('')}</div>`}
+function qr(seed,size=120,fg='#0B0B0A'){const n=25,r=rng(seed);let c='';const fin=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7" fill="${fg}"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="${fg}"/>`;for(let i=0;i<n;i++)for(let j=0;j<n;j++){if((i<8&&j<8)||(i<8&&j>16)||(i>16&&j<8))continue;if(r()>.52)c+=`<rect x="${i}" y="${j}" width="1" height="1" fill="${fg}"/>`}return `<svg class="qr" width="${size}" height="${size}" viewBox="-1 -1 27 27"><rect x="-1" y="-1" width="27" height="27" fill="#fff"/>${c}${fin(0,0)}${fin(18,0)}${fin(0,18)}</svg>`}
+const catOf=id=>CATS.find(c=>c.id===id);
+const tableMeta=t=>({occ:['Occupied','s-bad'],free:['Free','s-ok'],bil:['Bill printed','s-warn'],off:['Out of service','s-off']}[t.status]);
+const billPill=s=>({paid:'<span class="pill ok">'+ic('check','width:13px;height:13px')+'Paid</span>',unpaid:'<span class="pill bad">Unpaid</span>',partial:'<span class="pill warn">Part paid</span>',voided:'<span class="pill">Voided</span>'}[s]);
+const methodName={upi:'UPI',cash:'Cash',card:'Card',online:'Online',other:'Other'};
+
+/* =====================================================================
+   state, navigation, routing
+   ===================================================================== */
+const S = {role:'admin', screen:'dashboard', range:'today', branch:'ind', table:'T1', invoice:0, ptab:'today', menuCat:'all', menuView:'grid',
+  posCat:'all', cart:{1:2,4:1,16:1}, tableFloor:'all', invFilter:'all', billTab:'invoices', onbStep:2, plan:'full', analyticsRange:'30', staffMenu:'all', orderView:'board'};
+
+const NAV = {
+  admin:[
+    {g:'Overview', items:[['dashboard','Dashboard','layout-dashboard'],['analytics','Analytics','chart-column']]},
+    {g:'Service', items:[['queue','Queue','hourglass',{n:3}],['tables','Tables','armchair',{n:'6/18'}],['orders','Orders','concierge-bell',{n:3,hot:1}],['billing','Billing','receipt',{sub:[['billing','Invoices'],['pos','New bill']]}]]},
+    {g:'Back office', items:[['purchases','Purchases','shopping-basket',{sub:[['purchases:today','Today'],['purchases:month','This month'],['purchases:vendors','Vendors']]}],['sales','Item sales','chart-pie']]},
+    {g:'Menu', items:[['menu','Menu','book-open',{n:30,sub:'cats'}],['menuqr','Menu QR','qr-code']]},
+    {g:'Setup', items:[['staff','Staff','users'],['branches','Branches','building-2'],['billcfg','Billing and tax','percent'],['printers','Kitchen printers','printer'],['qrcodes','Queue and table QR','scan-line']]},
+  ],
+  staff:[
+    {g:'Service', items:[['queue','Queue','hourglass',{n:3}],['tables','Tables','armchair',{n:'6/18'}],['orders','Orders','concierge-bell',{n:3,hot:1}],['pos','New bill','receipt'],['billing','Today\'s bills','list']]},
+    {g:'Menu', items:[['availability','Availability','toggle-right',{n:'1 off'}]]},
+  ],
+  superadmin:[
+    {g:'Platform', items:[['sa-overview','Overview','layout-dashboard'],['sa-restaurants','Restaurants','store',{n:2,hot:1}],['sa-packages','Packages','package'],['sa-audit','Audit log','scroll-text']]},
+  ],
+};
+const TITLES = {dashboard:['Overview','Dashboard'],analytics:['Overview','Analytics'],queue:['Service','Queue'],tables:['Service','Tables'],orders:['Service','Orders'],billing:['Service','Invoices'],pos:['Service','New bill'],purchases:['Back office','Purchases'],sales:['Back office','Item sales'],menu:['Menu','Dishes'],menuqr:['Menu','Menu QR'],staff:['Setup','Staff'],branches:['Setup','Branches'],billcfg:['Setup','Billing and tax'],printers:['Setup','Kitchen printers'],qrcodes:['Setup','Queue and table QR'],availability:['Menu','Availability'],'sa-overview':['Platform','Overview'],'sa-restaurants':['Platform','Restaurants'],'sa-packages':['Platform','Packages'],'sa-audit':['Platform','Audit log']};
+
+function go(screen,extra){
+  if(screen.includes(':')){const [s,t]=screen.split(':');screen=s;S.ptab=t}
+  if(extra)Object.assign(S,extra);
+  S.screen=screen;location.hash='#/'+S.role+'/'+screen;render();document.querySelector('.main')?.scrollTo(0,0);
+}
+function setRole(role){S.role=role;const home={admin:'dashboard',staff:'tables',superadmin:'sa-overview',auth:'login',index:'index'}[role];S.screen=home;location.hash='#/'+role+'/'+home;render()}
+function set(k,v){S[k]=v;render()}
+
+function navHTML(){
+  const cur=S.screen;const out=[];
+  for(const grp of NAV[S.role]){
+    out.push(`<div class="nav-group"><div class="nav-label">${grp.g}</div>`);
+    for(const [id,label,icon,o={}] of grp.items){
+      const on=cur===id||(o.sub&&Array.isArray(o.sub)&&o.sub.some(s=>s[0].split(':')[0]===cur));
+      const cnt=o.n!=null?`<span class="count ${o.hot?'hot':''}">${o.n}</span>`:(o.sub?ic(on?'chevron-down':'chevron-right','color:var(--faint);margin-left:auto;width:14px'):'');
+      out.push(`<button class="nav-item ${on&&!o.sub?'on':''}" onclick="go('${Array.isArray(o.sub)?o.sub[0][0]:id}')">${ic(icon)}${label}${cnt}</button>`);
+      if(on&&Array.isArray(o.sub)) out.push(`<div class="nav-sub">${o.sub.map(([sid,sl])=>{const [s,t]=sid.split(':');const son=s===cur&&(!t||t===S.ptab);return `<button class="${son?'on':''}" onclick="go('${sid}')">${sl}</button>`}).join('')}</div>`);
+      if(on&&o.sub==='cats') out.push(`<div class="nav-sub">${[{id:'all',name:'All dishes'},...CATS].map(c=>`<button class="${S.menuCat===c.id?'on':''}" onclick="S.menuCat='${c.id}';go('menu')">${c.name}<span class="faint">${c.id==='all'?DISHES.length:DISHES.filter(d=>d.cat===c.id).length}</span></button>`).join('')}</div>`);
+    }
+    out.push('</div>');
+  }
+  return out.join('');
+}
+function remindHTML(){
+  if(S.role==='superadmin')return `<div class="remind"><div class="remind-h"><span class="ico">${ic('user-check')}</span>2 sign-ups waiting</div><p>Bean Theory and Tandoor Nights are waiting for approval.</p><button class="btn sm" onclick="go('sa-restaurants')">Review</button></div>`;
+  if(S.role==='staff')return `<div class="remind"><div class="remind-h"><span class="ico">${ic('clock')}</span>T7 waiting 23 min</div><p>Mutton biryani hasn't left the kitchen yet.</p><button class="btn sm" onclick="go('orders')">Open orders</button></div>`;
+  return `<div class="remind"><div class="remind-h"><span class="ico">${ic('calendar-clock')}</span>Close yesterday's day</div><p>Purchases for 28 Nov are still open, and the cash drawer wasn't counted.</p><div class="row"><button class="btn sm pri" onclick="openDrawer('closeday')">Close day</button><button class="btn sm ghost">Later</button></div></div>`;
+}
+function shell(content){
+  const me=ME[S.role];const [grp,title]=TITLES[S.screen]||['',''];const b=BRANCHES.find(x=>x.id===S.branch);
+  const sw=S.role==='superadmin'?`<button class="switcher"><span class="logo" style="background:var(--ink);color:#fff">RQ</span><span><b>ReQue platform</b><small>Super admin</small></span>${ic('chevrons-up-down')}</button>`
+    :`<button class="switcher" onclick="openDrawer('branch')"><span class="logo">${R.initials}</span><span><b>${R.name}</b><small>${b.name}</small></span>${ic('chevrons-up-down')}</button>`;
+  return `<div class="app"><aside class="side">
+    <div class="brand"><span class="brand-mark">R</span>ReQue</div>${sw}
+    <div class="search">${ic('search')}Search or jump to<span class="kbd">Ctrl K</span></div>
+    ${navHTML()}
+    <div class="side-foot">${remindHTML()}<div class="me">${av(me.name)}<span><b>${me.name}</b><small>${me.role}</small></span><button class="icon-btn" style="margin-left:auto" onclick="setRole('auth')" aria-label="Sign out">${ic('log-out')}</button></div></div>
+  </aside>
+  <main class="main"><div class="topbar"><div class="crumbs">${ic(S.role==='superadmin'?'shield-check':'store')}<span>${S.role==='superadmin'?'Platform':b.name}</span>${ic('chevron-right','width:14px;color:var(--faint)')}<span>${grp}</span>${ic('chevron-right','width:14px;color:var(--faint)')}<b>${title}</b></div><div class="grow"></div>
+    ${S.role!=='superadmin'?`<span class="live"><span class="dot"></span>Live · synced 4s ago</span>`:''}<span class="muted" style="font-size:12.5px;margin-left:10px">Sat, 29 Nov · 21:54</span>
+    <button class="icon-btn" aria-label="Notifications">${ic('bell')}</button>
+    ${S.role==='admin'?`<button class="btn sm pri" onclick="openDrawer('quick')">${ic('plus')}New</button>`:S.role==='staff'?`<button class="btn sm pri" onclick="openDrawer('seat')">${ic('plus')}Seat guests</button>`:''}
+  </div><div class="page">${content}</div></main></div>`;
+}
+function previewBar(){
+  const r=S.role;const b=(id,l)=>`<button class="${r===id?'on':''}" onclick="setRole('${id}')">${l}</button>`;
+  return `<span>Preview</span>${b('admin','Admin')}${b('staff','Staff')}${b('superadmin','Super admin')}${b('auth','Sign-in flow')}${b('index','All screens')}`;
+}
+function render(){
+  const fn=SCREENS[S.screen]||SCREENS.dashboard;
+  const full=['login','onboarding','pending','index'].includes(S.screen);
+  document.getElementById('root').innerHTML=full?fn():shell(fn());
+  document.getElementById('preview').innerHTML=previewBar();
+  window.lucide&&lucide.createIcons();
+}
+/* drawer + toast */
+function openDrawer(kind,arg){const d=DRAWERS[kind](arg);const el=document.getElementById('drawer');el.innerHTML=`<div class="drawer-h"><span class="h2">${d.t}</span><button class="icon-btn" style="margin-left:auto" onclick="closeDrawer()" aria-label="Close">${ic('x')}</button></div><div class="drawer-b">${d.b}</div>${d.f?`<div class="drawer-f">${d.f}</div>`:''}`;el.classList.add('on');document.getElementById('scrim').classList.add('on');window.lucide&&lucide.createIcons()}
+function closeDrawer(){document.getElementById('drawer').classList.remove('on');document.getElementById('scrim').classList.remove('on')}
+function toast(msg){const t=document.getElementById('toast');t.innerHTML=ic('check')+msg;window.lucide&&lucide.createIcons();t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2200)}
+function done(msg){closeDrawer();toast(msg)}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
+</script>
+<script>
+/* =====================================================================
+   screens — overview and service
+   ===================================================================== */
+const PSUM = PURCHASES.reduce((a,p)=>a+p.amt,0);
+const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
+function rangeData(){
+  if(S.range==='today') return {sales:48260,prevPct:12,collected:45910,exp:PSUM,expPct:-8,bills:84,covers:142,label:'vs last Saturday',
+    a:HOURLY.reduce((acc,v,i)=>(acc.push((acc[i-1]||0)+v),acc),[]),b:HOURLY.map(v=>v*.88).reduce((acc,v,i)=>(acc.push(Math.round((acc[i-1]||0)+v)),acc),[]),labels:HOURS.map(h=>h+':00'),aName:'Today',bName:'Last Saturday',chartT:'Sales through the day'};
+  const n=S.range==='7'?7:30,d=DAYS30.slice(-n);const sales=sum(d,x=>x.sales),exp=sum(d,x=>x.exp);
+  return {sales,prevPct:n===7?6:9,collected:Math.round(sales*.97),exp,expPct:n===7?3:-4,bills:Math.round(sales/575),covers:sum(d,x=>x.covers),label:n===7?'vs previous 7 days':'vs previous 30 days',
+    a:d.map(x=>x.sales),b:d.map(x=>x.exp),labels:d.map(x=>x.d.getDate()+' Nov'),aName:'Sales',bName:'Expenses',chartT:'Sales and expenses'};
+}
+const SCREENS = {};
+
+SCREENS.dashboard = ()=>{
+  const D=rangeData();const profit=D.sales-D.exp;const margin=Math.round(profit/D.sales*100);
+  const occ=TABLES.filter(t=>t.status==='occ').length,bil=TABLES.filter(t=>t.status==='bil').length,free=TABLES.filter(t=>t.status==='free').length;
+  const dueTotal=sum(VENDORS,v=>v.due);
+  const top=[...DISHES].sort((a,b)=>b.sold*b.price-a.sold*a.price).slice(0,5);const topMax=top[0].sold*top[0].price;
+  const qa=(i,t,s,fn)=>`<button class="qa" onclick="${fn}"><span class="ico">${ic(i)}</span><span><b>${t}</b><small>${s}</small></span></button>`;
+  const cashSales=Math.round(D.collected*.18), cashExp=PURCHASES.filter(p=>p.status==='paid'&&['vegetables','wages'].includes(p.cat)).reduce((a,p)=>a+p.amt,0);
+  return `
+  <div class="ph"><div><h1>Good evening, Arjun</h1><p>Here's how Indiranagar is doing ${S.range==='today'?'today':S.range==='7'?'this week':'this month'}.</p></div>
+    <div class="acts"><div class="seg">${[['today','Today'],['7','7 days'],['30','30 days']].map(([v,l])=>`<button class="${S.range===v?'on':''}" onclick="set('range','${v}')">${l}</button>`).join('')}</div><button class="btn">${ic('download')}Export</button></div></div>
+
+  <div class="grid g5">${qa('receipt','New bill','Counter or table','go(\'pos\')')}${qa('shopping-basket','Add purchase','Log stock or expense','openDrawer(\'purchase\')')}${qa('armchair','Seat guests','Walk-in or from queue','openDrawer(\'seat\')')}${qa('hand-coins','Pay a vendor',inr(dueTotal)+' due','openDrawer(\'payvendor\')')}${qa('lock','Close the day','Count the cash drawer','openDrawer(\'closeday\')')}</div>
+
+  <div class="grid g4 mt16">
+    <div class="tile kpi"><div class="lbl">${ic('trending-up')}Net sales</div><div class="big">${inr(D.sales)}</div><div class="foot"><span>${delta(D.prevPct)} <span class="muted">${D.label}</span></span>${spark(D.a)}</div></div>
+    <div class="tile kpi"><div class="lbl">${ic('wallet')}Collected</div><div class="big">${inr(D.collected)}</div><div class="foot" style="flex-direction:column;align-items:stretch;gap:8px"><div class="stackbar"><i style="flex:18;background:#3F8F4E"></i><i style="flex:74;background:#0B0B0A"></i><i style="flex:8;background:#4F7BD6"></i></div><div class="legend"><span><i style="background:#3F8F4E"></i>Cash 18%</span><span><i style="background:#0B0B0A"></i>UPI 74%</span><span><i style="background:#4F7BD6"></i>Card 8%</span></div></div></div>
+    <div class="tile kpi"><div class="lbl">${ic('shopping-basket')}Spent on purchases</div><div class="big">${inr(D.exp)}</div><div class="foot"><span>${delta(D.expPct,true)} <span class="muted">${D.label}</span></span>${spark(D.range==='today'?[9,12,10,14,11,13,16]:D.b,'#C0503F')}</div></div>
+    <div class="tile kpi"><div class="lbl">${ic('indian-rupee')}Gross profit</div><div class="big">${inr(profit)}</div><div class="foot" style="flex-direction:column;align-items:stretch;gap:8px"><div class="between"><span class="muted">Margin after purchases</span><b>${margin}%</b></div><div class="bar"><i style="width:${margin}%"></i></div></div></div>
+  </div>
+
+  <div class="grid mt16" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr)">
+    <div class="card"><div class="card-h"><span class="h3">${D.chartT}</span><span class="sub">${D.label.replace('vs ','compared with ')}</span><div class="acts"><button class="btn sm ghost" onclick="go('analytics')">Open analytics ${ic('arrow-right')}</button></div></div>${lineChart({a:D.a,b:D.b,labels:D.labels,aName:D.aName,bName:D.bName})}</div>
+    <div class="tile stack gap12"><div class="between"><span class="h3">Cash drawer</span><span class="status s-ok"><span class="dot"></span>Open since 09:02</span></div>
+      <div class="stack gap8 mt8">
+        <div class="sumline"><span>Opening balance</span><span>${inr(5000)}</span></div>
+        <div class="sumline"><span>Cash sales</span><span class="up">+ ${inr(cashSales)}</span></div>
+        <div class="sumline"><span>Cash paid out</span><span class="down">− ${inr(cashExp)}</span></div>
+        <div class="sumline"><span>Refunds</span><span>− ${inr(0)}</span></div>
+      </div><div class="sep" style="margin:4px 0"></div>
+      <div class="between"><span class="muted">Expected in drawer</span><span class="mid">${inr(5000+cashSales-cashExp)}</span></div>
+      <div class="row" style="margin-top:auto"><button class="btn sm" onclick="openDrawer('cashout')">${ic('minus')}Pay out</button><button class="btn sm pri" onclick="openDrawer('closeday')">Count and close</button></div>
+    </div>
+  </div>
+
+  <div class="grid g3 mt16">
+    <div class="card"><div class="card-h"><span class="h3">Floor right now</span><div class="acts"><button class="btn sm ghost" onclick="go('tables')">Tables ${ic('arrow-right')}</button></div></div>
+      <div class="floor-mini">${TABLES.map(t=>`<button class="fm ${t.status==='occ'?'occ':t.status==='bil'?'bil':t.status==='off'?'off':''}" onclick="go('tables',{table:'${t.label}'})">${t.label}<small>${t.status==='occ'||t.status==='bil'?t.mins+'m · '+t.party+'p':t.seats+' seats'}</small></button>`).join('')}</div>
+      <div class="legend mt12"><span><i style="background:var(--ink)"></i>${occ} occupied</span><span><i style="background:var(--warn-bg);outline:1px solid #e9c98f"></i>${bil} bill printed</span><span><i style="background:var(--tile-2)"></i>${free} free</span><span class="muted">3 in queue</span></div></div>
+    <div class="card"><div class="card-h"><span class="h3">Vendor payables</span><span class="sub">${inr(dueTotal)} due</span><div class="acts"><button class="btn sm ghost" onclick="go('purchases:vendors')">All ${ic('arrow-right')}</button></div></div>
+      ${VENDORS.filter(v=>v.due>0).map(v=>`<div class="list-row"><div class="stack" style="flex:1;min-width:0"><b style="font-weight:500">${v.name}</b><span class="sub">Paid ${inr(v.paid)} of ${inr(v.opening+v.month)} · last ${v.last}</span><div class="bar mt8"><i style="width:${Math.round(v.paid/(v.opening+v.month)*100)}%;background:#3F8F4E"></i></div></div><div class="stack" style="align-items:flex-end;gap:4px"><b style="font-weight:500">${inr(v.due)}</b><button class="btn sm" onclick="openDrawer('payvendor','${v.name}')">Pay</button></div></div>`).join('')}</div>
+    <div class="card"><div class="card-h"><span class="h3">Needs attention</span><span class="pill bad">4</span></div>
+      ${[['circle-alert','bad','3 bills unpaid','₹3,660 across T3, T2 and one counter bill','go(\'billing\')'],['printer','warn','Print relay is offline','Kitchen tickets are queued on the cloud, not printing','go(\'printers\')'],['file-warning','warn','GSTIN missing on receipts','Koramangala prints bills without a GSTIN','go(\'billcfg\')'],['clock','bad','T7 waiting 23 min','Mutton biryani still in the kitchen','go(\'orders\')']].map(([i,c,t,s,fn])=>`<button class="list-row" style="width:100%;text-align:left" onclick="${fn}"><span class="pill ${c}" style="width:30px;height:30px;padding:0;justify-content:center">${ic(i,'width:15px;height:15px')}</span><span class="stack" style="flex:1"><b style="font-weight:500">${t}</b><span class="sub">${s}</span></span>${ic('chevron-right','color:var(--faint)')}</button>`).join('')}</div>
+  </div>
+
+  <div class="grid g3 mt16">
+    <div class="card"><div class="card-h"><span class="h3">Top dishes</span><span class="sub">by revenue</span><div class="acts"><button class="btn sm ghost" onclick="go('sales')">Item sales ${ic('arrow-right')}</button></div></div>
+      ${top.map((d,i)=>`<div class="list-row"><span class="faint mono" style="width:16px">${i+1}</span><span class="stack" style="flex:1;min-width:0"><span class="row" style="gap:7px"><span class="veg ${d.veg?'':'nv'}"></span>${d.name}</span><div class="bar mt8"><i style="width:${Math.round(d.sold*d.price/topMax*100)}%"></i></div></span><span class="stack" style="align-items:flex-end"><b style="font-weight:500">${inr(d.sold*d.price)}</b><span class="sub">${d.sold} sold</span></span></div>`).join('')}</div>
+    <div class="card"><div class="card-h"><span class="h3">Sales by hour</span><span class="sub">peak 20:00</span></div>${vbars(HOURLY,HOURS.map(h=>h),11,190)}<div class="between mt12"><span class="sub">Lunch 12–15: <b style="color:var(--ink);font-weight:500">${inr(14900)}</b></span><span class="sub">Dinner 19–22: <b style="color:var(--ink);font-weight:500">${inr(21300)}</b></span></div></div>
+    <div class="card"><div class="card-h"><span class="h3">How guests ordered</span></div>
+      <div class="stack gap16">
+        ${[['Dine-in',71,'#0B0B0A',inr(34260)],['Takeaway',21,'#C98A2B',inr(10140)],['QR self-order',8,'#4F7BD6',inr(3860)]].map(([l,p,c,v])=>`<div><div class="between mb8"><span class="row" style="gap:8px"><i style="width:8px;height:8px;border-radius:2px;background:${c};display:inline-block"></i>${l}</span><span><b style="font-weight:500">${v}</b> <span class="sub">${p}%</span></span></div><div class="bar"><i style="width:${p}%;background:${c}"></i></div></div>`).join('')}
+        <div class="sep" style="margin:2px 0"></div>
+        <div class="grid g3" style="gap:8px">${[['Bills',D.bills],['Covers',D.covers],['Avg bill',inr(Math.round(D.sales/D.bills))]].map(([l,v])=>`<div class="tile" style="padding:12px;border-radius:12px"><div class="sub">${l}</div><div class="mid">${v}</div></div>`).join('')}</div>
+      </div></div>
+  </div>`;
+};
+
+SCREENS.analytics = ()=>{
+  const n={7:7,30:30,90:30}[S.analyticsRange];const d=DAYS30.slice(-n);const sales=sum(d,x=>x.sales),cov=sum(d,x=>x.covers);const mult=S.analyticsRange==='90'?3:1;
+  const heatMax=Math.max(...WEEK_HEAT.flatMap(r=>r.v));
+  const slow=[...DISHES].sort((a,b)=>a.sold-b.sold).slice(0,4);
+  return `
+  <div class="ph"><div><h1>Analytics</h1><p>Sales, guests and service speed across branches.</p></div>
+  <div class="acts"><div class="seg">${[['7','7 days'],['30','30 days'],['90','90 days']].map(([v,l])=>`<button class="${S.analyticsRange===v?'on':''}" onclick="set('analyticsRange','${v}')">${l}</button>`).join('')}</div><button class="btn">${ic('store')}All branches${ic('chevron-down')}</button><button class="btn">${ic('download')}Export</button></div></div>
+  <div class="grid g5">
+    ${[['Revenue',inr(sales*mult),9,spark(d.map(x=>x.sales))],['Bills',Math.round(sales*mult/575).toLocaleString('en-IN'),6,spark(d.map(x=>x.covers))],['Average bill',inr(575),3,''],['Covers',(cov*mult).toLocaleString('en-IN'),7,''],['Table turns per day','3.4',-4,'']].map(([l,v,p,s])=>`<div class="tile kpi" style="min-height:118px"><div class="lbl">${l}</div><div class="big">${v}</div><div class="foot"><span>${delta(p)}</span>${s}</div></div>`).join('')}
+  </div>
+  <div class="grid mt16" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr)">
+    <div class="card"><div class="card-h"><span class="h3">Revenue</span><span class="sub">compared with the previous period</span></div>${lineChart({a:d.map(x=>x.sales),b:d.map((x,i)=>Math.round(d[(i+3)%d.length].sales*.92)),labels:d.map(x=>x.d.getDate()+' Nov'),aName:'This period',bName:'Previous period'})}</div>
+    <div class="card"><div class="card-h"><span class="h3">Busiest hours</span><span class="sub">sales per hour</span></div>
+      <div class="heat" style="grid-template-columns:30px repeat(${HOURS.length},1fr)">${WEEK_HEAT.map(r=>`<small class="sub" style="align-self:center">${r.d}</small>${r.v.map(v=>`<i title="${inr(v)}" style="background:rgba(11,11,10,${(.05+v/heatMax*.9).toFixed(2)})"></i>`).join('')}`).join('')}<span></span>${HOURS.map((h,i)=>`<small class="faint" style="font-size:10px;text-align:center">${i%2?'':h}</small>`).join('')}</div>
+      <p class="sub mt12">Saturday 20:00–21:00 is the busiest hour, about 2.4× a weekday lunch.</p></div>
+  </div>
+  <div class="grid g3 mt16">
+    <div class="card"><div class="card-h"><span class="h3">Queue to table</span><span class="sub">avg wait 14 min</span></div>
+      ${[['Joined the queue',214,100],['Called',189,88],['Seated',171,80],['Left without a table',43,20]].map(([l,v,p],i)=>`<div class="mb16"><div class="between mb8"><span>${l}</span><b style="font-weight:500">${v}</b></div><div class="bar" style="height:10px"><i style="width:${p}%;${i===3?'background:var(--bad)':''}"></i></div></div>`).join('')}
+      <p class="sub">No-shows are highest on Sunday lunch (31%). Try sending a reminder when the guest is 2nd in line.</p></div>
+    <div class="card"><div class="card-h"><span class="h3">Branches</span></div>
+      <table class="tbl"><tr><th>Branch</th><th class="r">Revenue</th><th class="r">Avg bill</th><th class="r">Margin</th></tr>
+      ${[['Indiranagar',sales*mult,575,74],['Koramangala',Math.round(sales*mult*.65),512,69]].map(([b,r,a,m])=>`<tr><td>${b}</td><td class="r">${k(r)}</td><td class="r">${inr(a)}</td><td class="r">${m}%</td></tr>`).join('')}</table>
+      <div class="sep"></div><div class="h3 mb8">Who billed the most</div>
+      ${[['Meera Iyer',38,21840],['Kiran Rao',29,9120],['Fatima Shaikh',17,11300]].map(([nm,b,v])=>`<div class="list-row">${av(nm)}<span style="flex:1">${nm}<div class="sub">${b} bills</div></span><b style="font-weight:500">${inr(v)}</b></div>`).join('')}</div>
+    <div class="card"><div class="card-h"><span class="h3">Money that leaked</span><span class="sub">discounts, voids and cancellations</span></div>
+      <div class="grid g2" style="gap:8px">${[['Discounts given',inr(3240*mult),'31 bills'],['Voided bills',inr(1820*mult),'4 bills'],['Cancelled items',inr(960*mult),'11 items'],['Unpaid balance',inr(3660),'3 bills']].map(([l,v,s])=>`<div class="tile" style="padding:12px;border-radius:12px"><div class="sub">${l}</div><div class="mid">${v}</div><div class="sub">${s}</div></div>`).join('')}</div>
+      <div class="sep"></div><div class="h3 mb8">Slow movers</div>
+      ${slow.map(s=>`<div class="list-row"><span class="veg ${s.veg?'':'nv'}"></span><span style="flex:1">${s.name}</span><span class="sub">${s.sold} sold</span></div>`).join('')}</div>
+  </div>`;
+};
+
+SCREENS.queue = ()=>{
+  const col=(st,title,cls)=>{const items=QUEUE.filter(q=>st.includes(q.state));return `<div class="kcol"><div class="kcol-h"><span class="status ${cls}"><span class="dot"></span></span>${title}<span class="n">${items.length}</span></div>
+    ${items.map(q=>`<div class="ticket"><div class="between"><span class="row"><span class="mono" style="font-size:20px;color:var(--ink)">#${q.tok}</span><span><b style="font-weight:500">${q.name}</b><div class="sub">${q.party} guests · ${q.src==='qr'?'joined by QR':'walk-in'}</div></span></span><span class="age ${q.mins>15&&q.state==='waiting'?'late':''}">${q.mins}m</span></div>
+      ${q.note?`<div class="pill warn">${ic('info','width:13px;height:13px')}${q.note}</div>`:''}
+      ${q.state==='waiting'?`<div class="row"><button class="btn sm pri" style="flex:1;justify-content:center" onclick="toast('Called #${q.tok} ${q.name}')">${ic('bell-ring')}Call</button><button class="btn sm" onclick="openDrawer('seat','${q.name}')">Seat</button><button class="icon-btn" aria-label="More">${ic('ellipsis')}</button></div>`
+      :q.state==='called'?`<div class="between"><span class="sub">Table ${q.table} held for them</span><button class="btn sm pri" onclick="toast('${q.name} seated at ${q.table}')">Seat at ${q.table}</button></div>`
+      :q.state==='seated'?`<span class="sub">Seated at ${q.table}</span>`:`<span class="sub down">Didn't show after 3 calls</span>`}
+    </div>`).join('')}</div>`};
+  return `<div class="ph"><div><h1>Queue</h1><p>Guests waiting for a table. Joining by QR is on.</p></div><div class="acts"><button class="btn">${ic('pause')}Pause joining</button><button class="btn pri" onclick="openDrawer('addqueue')">${ic('user-plus')}Add to queue</button></div></div>
+  <div class="grid g4">${[['Waiting now','3','longest 12 min'],['Average wait','14 min','target 15 min'],['Seated today','41','from the queue'],['Left without a table','6%','2 today']].map(([l,v,s])=>`<div class="tile kpi" style="min-height:104px"><div class="lbl">${l}</div><div class="big">${v}</div><div class="foot muted">${s}</div></div>`).join('')}</div>
+  <div class="grid g3 mt16">${col(['waiting'],'Waiting','s-warn')}${col(['called'],'Called','s-info')}${col(['seated','noshow'],'Done','s-off')}</div>`;
+};
+
+function tableItems(t){const o=ORDERS.filter(x=>x.where===t.label).flatMap(x=>x.items);if(o.length)return o;return t.status==='occ'||t.status==='bil'?[[2,'Filter coffee'],[1,'Paneer tikka'],[1,'Veg biryani']]:[]}
+const priceOf=n=>(DISHES.find(d=>d.name===n)||{price:60}).price;
+const tableTotal=t=>Math.round(tableItems(t).reduce((a,[q,n])=>a+q*priceOf(n),0)*1.05);
+SCREENS.tables = ()=>{
+  const floors=['Main','Terrace','Bar'];const sel=TABLES.find(t=>t.label===S.table)||TABLES[0];
+  const shown=S.tableFloor==='all'?floors:[S.tableFloor];
+  const cnt=s=>TABLES.filter(t=>t.status===s).length;
+  const items=tableItems(sel);const sub=items.reduce((a,[q,n])=>a+q*priceOf(n),0);const tax=Math.round(sub*.05);
+  const tile=t=>{const [lbl,cls]=tableMeta(t);const busy=t.status==='occ'||t.status==='bil';
+    return `<button class="ttile ${busy?'occ':''} ${t.status==='off'?'off':''} ${t.label===sel.label?'sel':''}" onclick="set('table','${t.label}')">
+      <div class="between"><span class="t">${t.label}</span><span class="status ${cls}"><span class="dot"></span>${busy?`<span class="age ${t.mins>60?'late':''}">${t.mins}m</span>`:''}</span></div>
+      <span class="sub">${busy?`${t.guest} · ${t.party} of ${t.seats}`:t.status==='off'?'Out of service':t.seats+' seats'}</span>
+      ${busy?`<div class="between" style="margin-top:auto"><b style="font-weight:500">${inr(tableTotal(t))}</b>${t.status==='bil'?'<span class="pill warn">Bill printed</span>':''}</div><div class="meter"><i style="width:${Math.min(100,t.mins/90*100)}%;${t.mins>60?'background:var(--bad)':''}"></i></div>`:''}
+    </button>`};
+  const busy=sel.status==='occ'||sel.status==='bil';
+  return `<div class="ph"><div><h1>Tables</h1><p>18 tables · 64 seats · ${TABLES.filter(t=>t.status==='occ'||t.status==='bil').reduce((a,t)=>a+t.party,0)} guests seated</p></div><div class="acts"><button class="btn">${ic('layout-grid')}Edit floor</button>${S.role==='admin'?`<button class="btn pri" onclick="openDrawer('table')">${ic('plus')}Add table</button>`:''}</div></div>
+  <div class="between mb16" style="flex-wrap:wrap"><div class="seg">${[['all','All floors',18],...floors.map(f=>[f,f,TABLES.filter(t=>t.floor===f).length])].map(([v,l,n])=>`<button class="${S.tableFloor===v?'on':''}" onclick="set('tableFloor','${v}')">${l}<span class="n">${n}</span></button>`).join('')}</div>
+    <div class="row" style="gap:16px"><span class="status s-bad"><span class="dot"></span>${cnt('occ')} occupied</span><span class="status s-warn"><span class="dot"></span>${cnt('bil')} bill printed</span><span class="status s-ok"><span class="dot"></span>${cnt('free')} free</span><span class="status s-off"><span class="dot"></span>${cnt('off')} off</span></div></div>
+  <div class="split"><div>${shown.map(f=>{const ts=TABLES.filter(t=>t.floor===f);return `<div class="section-t" style="margin-top:${f===shown[0]?0:26}px"><span class="h2">${f}</span><span class="sub">${ts.length} tables · ${ts.reduce((a,t)=>a+t.seats,0)} seats · ${ts.filter(t=>t.status==='free').length} free</span></div><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px">${ts.map(tile).join('')}</div>`}).join('')}</div>
+  <aside class="bag sticky">
+    <div class="between"><span style="font:400 40px/1 var(--serif)">${sel.label}</span><span class="status ${tableMeta(sel)[1]}"><span class="dot"></span>${tableMeta(sel)[0]}</span></div>
+    <div class="sub" style="margin-top:-6px">${sel.floor} · ${sel.seats} seats${busy?` · ${sel.guest}, ${sel.party} guests · seated ${sel.mins} min ago`:''}</div>
+    ${busy?`<div class="stack gap8">${items.map(([q,n])=>`<div class="bag-line"><span class="mono muted">${q}×</span><span style="flex:1">${n}</span><span>${inr(q*priceOf(n))}</span></div>`).join('')}</div>
+      <div class="stack gap8"><div class="sumline"><span>Subtotal</span><span>${inr(sub)}</span></div><div class="sumline"><span>GST 5%</span><span>${inr(tax)}</span></div></div>
+      <div class="total"><span class="muted">Total</span><b>${inr(sub+tax)}</b></div>
+      <button class="btn pri block">${ic(sel.status==='bil'?'wallet':'printer')}${sel.status==='bil'?'Take payment':'Print bill'}</button>
+      <div class="row"><button class="btn sm" style="flex:1;justify-content:center" onclick="go('pos')">${ic('plus')}Add items</button><button class="btn sm" style="flex:1;justify-content:center">${ic('arrow-left-right')}Move</button><button class="btn sm" style="flex:1;justify-content:center">${ic('split')}Split</button></div>`
+    :sel.status==='off'?`<div class="empty">${ic('ban','width:28px;height:28px')}<p class="mt8">This table is out of service.</p></div><button class="btn block">Bring back into service</button>`
+    :`<div class="empty" style="padding:28px 10px">${ic('armchair','width:30px;height:30px;stroke-width:1.2')}<p class="mt8">Free and ready.</p><p class="sub">Next in queue: #21 Karthik, 4 guests</p></div><button class="btn pri block" onclick="openDrawer('seat')">${ic('user-plus')}Seat guests</button><button class="btn block" onclick="go('pos')">Start an order</button>`}
+  </aside></div>`;
+};
+
+SCREENS.orders = ()=>{
+  const stages=[['new','New','s-warn','Confirm and send','check'],['kitchen','In the kitchen','s-info','Mark ready','chef-hat'],['ready','Ready to serve','s-ok','Mark served','concierge-bell'],['served','Served, not billed','s-off','Bill table','receipt']];
+  return `<div class="ph"><div><h1>Orders</h1><p>Today's kitchen tickets. Each ticket shows only its next step.</p></div><div class="acts"><span class="pill warn">${ic('printer','width:13px;height:13px')}Printer relay offline</span><div class="searchbox">${ic('search')}<input placeholder="Table, guest or dish"></div><div class="seg"><button class="on">Board</button><button>History</button></div></div></div>
+  <div class="grid g4">${stages.map(([st,title,cls,act,aic])=>{const os=ORDERS.filter(o=>o.stage===st);return `<div class="kcol"><div class="kcol-h"><span class="status ${cls}"><span class="dot"></span></span>${title}<span class="n">${os.length}</span></div>
+    ${os.map(o=>`<div class="ticket" ${o.late?'style="border-color:#EBB8B2"':''}><div class="between"><span class="row" style="gap:8px"><span class="pill ink">${o.where}</span><span class="mono faint">${o.id}</span></span><span class="age ${o.late?'late':''}">${o.mins}m</span></div>
+      <div class="sub" style="margin-top:-4px">${o.guest}${o.takeaway?' · takeaway':''}</div>
+      <div class="items">${o.items.map(([q,n])=>`<div><span class="q">${q}×</span>${n}</div>`).join('')}</div>
+      ${o.note?`<div class="pill warn">${o.note}</div>`:''}${o.late?'<div class="pill bad">Over the 20 min target</div>':''}
+      <div class="row"><button class="btn sm ${st==='new'||st==='served'?'pri':''}" style="flex:1;justify-content:center" onclick="toast('${o.where}: ${act.toLowerCase()}')">${ic(aic)}${act}</button><button class="icon-btn" aria-label="Print">${ic('printer')}</button><button class="icon-btn" aria-label="More">${ic('ellipsis')}</button></div></div>`).join('')}</div>`}).join('')}</div>`;
+};
+
+SCREENS.billing = ()=>{
+  const f=S.invFilter;const list=INVOICES.filter(i=>f==='all'||i.status===f);const sel=INVOICES[S.invoice]||INVOICES[0];
+  const valid=INVOICES.filter(i=>i.status!=='voided');const tot=sum(valid,i=>i.amt);const out=sum(INVOICES.filter(i=>i.status==='unpaid'),i=>i.amt)+370;
+  const n=s=>INVOICES.filter(i=>s==='all'||i.status===s).length;
+  const sub=Math.round(sel.amt/1.05),tax=sel.amt-sub;
+  return `<div class="ph"><div><h1>${S.role==='staff'?'Today\'s bills':'Invoices'}</h1><p>Every bill for Saturday, 29 November.</p></div><div class="acts"><div class="seg"><button class="on">Today</button><button>Yesterday</button><button>${ic('calendar')}Pick date</button></div>${S.role==='admin'?`<button class="btn">${ic('file-down')}GSTR-1 export</button>`:''}<button class="btn pri" onclick="go('pos')">${ic('plus')}New bill</button></div></div>
+  <div class="grid g4">${[['Billed',inr(tot),valid.length+' bills'],['Collected',inr(tot-out),'cash, UPI and card'],['Still to collect',inr(out),'3 bills'],['GST on bills',inr(Math.round(tot-tot/1.05)),'CGST and SGST, 2.5% each']].map(([l,v,s],i)=>`<div class="tile kpi" style="min-height:104px"><div class="lbl">${l}</div><div class="big ${i===2?'down':''}">${v}</div><div class="foot muted">${s}</div></div>`).join('')}</div>
+  <div class="between mt24 mb16" style="flex-wrap:wrap"><div class="seg">${[['all','All'],['unpaid','Unpaid'],['partial','Part paid'],['paid','Paid'],['voided','Voided']].map(([v,l])=>`<button class="${f===v?'on':''}" onclick="set('invFilter','${v}')">${l}<span class="n">${n(v)}</span></button>`).join('')}</div>
+    <div class="row"><div class="chips"><button class="chip on">All types</button><button class="chip">Dine-in</button><button class="chip">Takeaway</button></div><div class="searchbox">${ic('search')}<input placeholder="Invoice, guest or phone"></div></div></div>
+  <div class="split"><div class="card" style="padding:8px 6px 4px"><table class="tbl"><tr><th>Invoice</th><th>Time</th><th>Table</th><th>Guest</th><th>Billed by</th><th>Paid by</th><th class="r">Amount</th><th>Status</th></tr>
+    ${list.map(i=>{const idx=INVOICES.indexOf(i);return `<tr class="${idx===S.invoice?'sel':''}" style="cursor:pointer" onclick="set('invoice',${idx})"><td class="mono">${i.no}</td><td class="muted">${i.time}</td><td>${i.where==='Counter'?'<span class="pill">Counter</span>':`<span class="pill">${i.where}</span>`}</td><td>${i.cust}</td><td class="muted">${i.by.split(' ')[0]}</td><td class="muted">${i.status==='unpaid'||i.status==='voided'?'—':methodName[i.method]}</td><td class="r" style="font-weight:500;${i.status==='voided'?'text-decoration:line-through;color:var(--faint)':''}">${inr(i.amt,2)}</td><td>${billPill(i.status)}</td></tr>`}).join('')}</table></div>
+  <aside class="sticky stack gap12"><div class="tile" style="padding:22px 16px">
+    <div class="receipt"><div class="c"><div class="tt">SAFFRON TABLE</div>Indiranagar, Bengaluru<br>GSTIN 29ABCDE1234F1Z5<br>FSSAI 11226999000123</div><hr>
+      <div class="ln"><span>${sel.no}</span><span>${sel.time}</span></div><div class="ln"><span>${sel.where==='Counter'?'Takeaway':'Table '+sel.where}</span><span>${sel.by.split(' ')[0]}</span></div><hr>
+      ${tableItems({label:sel.where,status:'occ'}).slice(0,4).map(([q,nm])=>`<div class="ln"><span>${q} × ${nm}</span></div>`).join('')}<hr>
+      <div class="ln"><span>Taxable value</span><span>${inr(sub,2)}</span></div><div class="ln"><span>CGST 2.5%</span><span>${inr(tax/2,2)}</span></div><div class="ln"><span>SGST 2.5%</span><span>${inr(tax/2,2)}</span></div><hr>
+      <div class="ln tt"><span>TOTAL</span><span>${inr(sel.amt,2)}</span></div><div class="ln"><span>${sel.status==='paid'?'Paid · '+methodName[sel.method]:'Balance due'}</span><span>${sel.status==='paid'?'':inr(sel.amt,2)}</span></div></div></div>
+    ${sel.status==='unpaid'||sel.status==='partial'?`<button class="btn pri block" onclick="openDrawer('payment',${S.invoice})">${ic('wallet')}Take payment · ${inr(sel.amt)}</button>`:''}
+    <div class="row"><button class="btn sm" style="flex:1;justify-content:center">${ic('printer')}Print</button><button class="btn sm" style="flex:1;justify-content:center">${ic('message-circle')}Send on WhatsApp</button><button class="icon-btn" aria-label="More">${ic('ellipsis')}</button></div>
+  </aside></div>`;
+};
+
+function cartCount(){return Object.values(S.cart).reduce((a,b)=>a+b,0)}
+function addCart(id){S.cart[id]=(S.cart[id]||0)+1;render()}
+function decCart(id){S.cart[id]--;if(S.cart[id]<=0)delete S.cart[id];render()}
+SCREENS.pos = ()=>{
+  const list=DISHES.filter(d=>S.posCat==='all'||d.cat===S.posCat);
+  const lines=Object.entries(S.cart).map(([id,q])=>[DISHES[id],q]);const sub=lines.reduce((a,[d,q])=>a+d.price*q,0);const tax=sub*.05;const total=Math.round(sub+tax);
+  return `<div class="ph"><div><h1>New bill</h1><p>Tap dishes to add them. The bill builds on the right.</p></div><div class="acts"><div class="searchbox" style="min-width:300px">${ic('search')}<input placeholder="Search dishes or type a code"><span class="kbd">/</span></div></div></div>
+  <div class="split"><div>
+    <div class="chips mb16"><button class="chip ${S.posCat==='all'?'on':''}" onclick="set('posCat','all')">All</button>${CATS.map(c=>`<button class="chip ${S.posCat===c.id?'on':''}" onclick="set('posCat','${c.id}')">${c.name}</button>`).join('')}</div>
+    <div class="grid pos" style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px">${list.map(d=>{const q=S.cart[d.id];return `<div class="dish ${d.active?'':'off'}"><div class="img">${ic(catOf(d.cat).icon)}<span class="tag"><span class="veg ${d.veg?'':'nv'}"></span></span>${!d.active?'<span class="tr pill">Sold out</span>':''}</div><div class="meta"><span style="min-width:0"><b>${d.name}</b><small>${inr(d.price)}</small></span>${d.active?(q?`<span class="qty" style="margin-left:auto;background:var(--ink);color:#fff"><button onclick="decCart(${d.id})" style="color:#fff">${ic('minus','width:14px')}</button><span>${q}</span><button onclick="addCart(${d.id})" style="color:#fff">${ic('plus','width:14px')}</button></span>`:`<button class="add" onclick="addCart(${d.id})" aria-label="Add ${d.name}">${ic('plus')}</button>`):''}</div></div>`}).join('')}</div>
+  </div>
+  <aside class="bag sticky"><div class="between"><span style="font:400 30px/1 var(--serif)">Bill <span class="faint">(${cartCount()})</span></span><span class="mid">${inr(total)}</span></div>
+    <div class="seg" style="width:100%"><button class="on" style="flex:1;justify-content:center">${ic('utensils')}Dine-in</button><button style="flex:1;justify-content:center">${ic('shopping-bag')}Takeaway</button></div>
+    <div class="row"><button class="btn sm" style="flex:1;justify-content:space-between">Table T4 ${ic('chevron-down')}</button><button class="btn sm" style="flex:1;justify-content:space-between">Add guest phone ${ic('phone')}</button></div>
+    <div class="stack gap8">${lines.length?lines.map(([d,q])=>`<div class="bag-line"><span class="veg ${d.veg?'':'nv'}"></span><span style="flex:1;min-width:0">${d.name}<div class="sub">${inr(d.price)} each</div></span><span class="qty"><button onclick="decCart(${d.id})">${ic('minus','width:14px')}</button><span>${q}</span><button onclick="addCart(${d.id})">${ic('plus','width:14px')}</button></span><span style="min-width:58px;text-align:right">${inr(d.price*q)}</span></div>`).join(''):`<div class="empty">Nothing added yet.</div>`}</div>
+    <button class="btn sm ghost" style="align-self:flex-start">${ic('percent')}Add discount</button>
+    <div class="stack gap8"><div class="sumline"><span>Subtotal</span><span>${inr(sub,2)}</span></div><div class="sumline"><span>CGST 2.5%</span><span>${inr(tax/2,2)}</span></div><div class="sumline"><span>SGST 2.5%</span><span>${inr(tax/2,2)}</span></div><div class="sumline"><span>Round off</span><span>${inr(total-sub-tax,2)}</span></div></div>
+    <div class="total"><span class="muted">To collect</span><b>${inr(total)}</b></div>
+    <div class="seg" style="width:100%">${['UPI','Cash','Card','Split'].map((m,i)=>`<button class="${i===0?'on':''}" style="flex:1;justify-content:center">${m}</button>`).join('')}</div>
+    <button class="btn pri block" onclick="S.cart={};render();toast('Bill INV-1129-0113 paid by UPI')">Collect ${inr(total)}</button>
+    <button class="btn block" style="height:38px" onclick="toast('Saved as open bill on T4')">Save as open bill</button>
+  </aside></div>`;
+};
+</script>
+<script>
+/* =====================================================================
+   screens — back office, menu, setup
+   ===================================================================== */
+SCREENS.purchases = ()=>{
+  const tabs=`<div class="seg">${[['today','Today','calendar-days'],['month','This month','calendar'],['vendors','Vendors','truck']].map(([v,l,i])=>`<button class="${S.ptab===v?'on':''}" onclick="go('purchases:${v}')">${ic(i)}${l}</button>`).join('')}</div>`;
+  const head=`<div class="ph"><div><h1>Purchases</h1><p>Stock, supplies and daily expenses, with what you still owe vendors.</p></div><div class="acts">${tabs}<button class="btn pri" onclick="openDrawer('purchase')">${ic('plus')}Add purchase</button></div></div>`;
+  if(S.ptab==='vendors'){const due=sum(VENDORS,v=>v.due);return head+`
+    <div class="grid g4">${[['You owe vendors',inr(due),'across '+VENDORS.filter(v=>v.due>0).length+' vendors'],['Bought this month',inr(sum(VENDORS,v=>v.month)),'Nov 2026'],['Paid this month',inr(sum(VENDORS,v=>v.paid)),'cash, UPI and bank'],['Oldest unpaid','9 days','Indane Agency']].map(([l,v,s],i)=>`<div class="tile kpi" style="min-height:104px"><div class="lbl">${l}</div><div class="big ${i===0?'down':''}">${v}</div><div class="foot muted">${s}</div></div>`).join('')}</div>
+    <div class="card mt16" style="padding:8px 6px 4px"><table class="tbl"><tr><th>Vendor</th><th>Pays</th><th class="r">Opening balance</th><th class="r">Bought in Nov</th><th class="r">Paid</th><th style="width:160px">Settled</th><th class="r">Due now</th><th></th></tr>
+    ${VENDORS.map(v=>{const p=Math.round(v.paid/(v.opening+v.month)*100);return `<tr><td><b style="font-weight:500">${v.name}</b><div class="sub">${v.cat} · last paid ${v.last}</div></td><td class="muted">${v.terms}</td><td class="r">${inr(v.opening)}</td><td class="r">${inr(v.month)}</td><td class="r">${inr(v.paid)}</td><td><div class="row"><div class="bar" style="flex:1"><i style="width:${p}%;background:#3F8F4E"></i></div><span class="sub">${p}%</span></div></td><td class="r" style="font-weight:500">${v.due?inr(v.due):'<span class="up">Settled</span>'}</td><td class="r">${v.due?`<button class="btn sm" onclick="openDrawer('payvendor','${v.name}')">Pay</button>`:''}</td></tr>`}).join('')}</table></div>`}
+  if(S.ptab==='month'){const mx=Math.max(...DAYS30.map(d=>d.exp));return head+`
+    <div class="grid g4">${[['Spent in November',inr(sum(DAYS30,d=>d.exp)),'30 days'],['Daily average',inr(Math.round(sum(DAYS30,d=>d.exp)/30)),'budget ₹14,000'],['Purchases vs sales',Math.round(sum(DAYS30,d=>d.exp)/sum(DAYS30,d=>d.sales)*100)+'%','target under 30%'],['Days closed','27 of 29','28 and 29 Nov open']].map(([l,v,s])=>`<div class="tile kpi" style="min-height:104px"><div class="lbl">${l}</div><div class="big">${v}</div><div class="foot muted">${s}</div></div>`).join('')}</div>
+    <div class="grid mt16" style="grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)"><div class="card"><div class="card-h"><span class="h3">November</span><span class="sub">darker days cost more</span></div><div class="cal">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<small class="faint" style="padding:0 8px">${d}</small>`).join('')}${'<div></div>'.repeat(5)}${DAYS30.map((d,i)=>{const a=d.exp/mx;return `<div style="background:rgba(192,80,63,${(a*.5).toFixed(2)});${a>.8?'color:#fff':''}"><span class="d" style="${a>.8?'color:#ffffffb0':''}">${i+1}</span><b style="font-weight:500">${k(d.exp)}</b></div>`}).join('')}</div></div>
+    <div class="card"><div class="card-h"><span class="h3">Where it went</span></div>${Object.entries(PCATS).map(([id,[n,c]],i)=>{const v=[71200,48900,63400,58300,10680,24000,9400][i];return `<div class="list-row"><i style="width:10px;height:10px;border-radius:3px;background:${c};display:inline-block"></i><span style="flex:1">${n}</span><span class="sub">${Math.round(v/285880*100)}%</span><b style="font-weight:500;min-width:76px;text-align:right">${inr(v)}</b></div>`}).join('')}</div></div>`}
+  const tot=PSUM,pend=sum(PURCHASES.filter(p=>p.status==='pending'),p=>p.amt);const by={};PURCHASES.forEach(p=>by[p.cat]=(by[p.cat]||0)+p.amt);
+  return head+`
+  <div class="row mb16"><button class="icon-btn" aria-label="Previous day">${ic('chevron-left')}</button><span class="h3">Saturday, 29 November</span><button class="icon-btn" aria-label="Next day">${ic('chevron-right')}</button><span class="pill ok" style="margin-left:6px">Day open</span></div>
+  <div class="grid g4">
+    <div class="tile kpi"><div class="lbl">${ic('shopping-basket')}Spent today</div><div class="big">${inr(tot)}</div><div class="foot muted">${PURCHASES.length} entries</div></div>
+    <div class="tile kpi"><div class="lbl">${ic('check')}Paid now</div><div class="big">${inr(tot-pend)}</div><div class="foot muted">cash and UPI</div></div>
+    <div class="tile kpi"><div class="lbl">${ic('clock')}On credit</div><div class="big down">${inr(pend)}</div><div class="foot muted">added to vendor dues</div></div>
+    <div class="tile kpi"><div class="lbl">${ic('target')}Daily budget</div><div class="big">${inr(14000)}</div><div class="foot" style="flex-direction:column;align-items:stretch;gap:8px"><div class="between"><span class="down">${inr(tot-14000)} over</span><span class="sub">${Math.round(tot/140)}%</span></div><div class="bar"><i style="width:100%;background:var(--bad)"></i></div></div></div>
+  </div>
+  <div class="card mt16"><div class="card-h"><span class="h3">By category</span></div><div class="stackbar" style="height:12px">${Object.entries(by).map(([c,v])=>`<i title="${PCATS[c][0]}" style="flex:${v};background:${PCATS[c][1]}"></i>`).join('')}</div><div class="legend mt12">${Object.entries(by).map(([c,v])=>`<span><i style="background:${PCATS[c][1]}"></i>${PCATS[c][0]} <b style="font-weight:500">${inr(v)}</b> <span class="faint">${Math.round(v/tot*100)}%</span></span>`).join('')}</div></div>
+  <div class="section-t"><span class="h2">Buy again</span><span class="sub">one tap logs it with last time's quantity and price</span></div>
+  <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px">${BUY_AGAIN.map(([n,c,r,u,q])=>`<div class="tile" style="padding:14px;border-radius:16px;display:flex;align-items:flex-end;gap:8px"><span style="flex:1;min-width:0"><span class="row" style="gap:6px"><i style="width:8px;height:8px;border-radius:2px;background:${PCATS[c][1]};display:inline-block"></i><span class="sub">${PCATS[c][0]}</span></span><b style="font-weight:500;display:block;margin-top:6px">${n}</b><span class="sub">${inr(r)} per ${u}</span></span><button class="add" onclick="toast('Logged ${q} ${u} of ${n}')">+ ${q} ${u}</button></div>`).join('')}</div>
+  <div class="section-t"><span class="h2">Entries</span><span class="sub">${PURCHASES.length} today</span></div>
+  <div class="card" style="padding:8px 6px 4px"><table class="tbl"><tr><th>Item</th><th>Category</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Amount</th><th>Vendor</th><th>Payment</th><th></th></tr>
+  ${PURCHASES.map(p=>`<tr><td><b style="font-weight:500">${p.item}</b></td><td><span class="row" style="gap:6px"><i style="width:8px;height:8px;border-radius:2px;background:${PCATS[p.cat][1]};display:inline-block"></i>${PCATS[p.cat][0]}</span></td><td class="r">${p.qty} ${p.unit}</td><td class="r muted">${inr(p.rate)}</td><td class="r" style="font-weight:500">${inr(p.amt)}</td><td class="muted">${p.vendor}</td><td>${p.status==='paid'?'<span class="status s-ok"><span class="dot"></span>Paid</span>':'<span class="status s-warn"><span class="dot"></span>On credit</span>'}</td><td class="r"><button class="icon-btn" aria-label="More">${ic('ellipsis')}</button></td></tr>`).join('')}</table></div>`;
+};
+
+SCREENS.sales = ()=>{
+  const byCat=CATS.map(c=>{const ds=DISHES.filter(d=>d.cat===c.id);return {...c,ds,qty:sum(ds,d=>d.sold),rev:sum(ds,d=>d.sold*d.price)}}).sort((a,b)=>b.rev-a.rev);const total=sum(byCat,c=>c.rev);
+  return `<div class="ph"><div><h1>Item sales</h1><p>What sold today, by dish and category. Cancelled items are left out.</p></div><div class="acts"><div class="seg"><button class="on">Today</button><button>Yesterday</button><button>7 days</button><button>${ic('calendar')}Pick</button></div><button class="btn">${ic('download')}CSV</button><button class="btn">${ic('printer')}Print summary</button></div></div>
+  <div class="grid g4">${[['Dishes sold',sum(DISHES,d=>d.sold),'46 different dishes'],['Item revenue',inr(total),'before tax and discounts'],['Best seller','Filter coffee','94 cups · '+inr(5640)],['Best category',byCat[0].name,inr(byCat[0].rev)]].map(([l,v,s])=>`<div class="tile kpi" style="min-height:110px"><div class="lbl">${l}</div><div class="big" style="font-size:${String(v).length>10?'22px':'28px'}">${v}</div><div class="foot muted">${s}</div></div>`).join('')}</div>
+  <div class="card mt16"><div class="card-h"><span class="h3">Category share</span><span class="sub">of item revenue</span></div><div class="stackbar" style="height:12px">${byCat.map((c,i)=>`<i style="flex:${c.rev};background:rgba(11,11,10,${(.9-i*.1).toFixed(2)})"></i>`).join('')}</div><div class="legend mt12">${byCat.map((c,i)=>`<span><i style="background:rgba(11,11,10,${(.9-i*.1).toFixed(2)})"></i>${c.name} <span class="faint">${Math.round(c.rev/total*100)}%</span></span>`).join('')}</div></div>
+  <div class="row mt24 mb16"><div class="searchbox" style="min-width:320px">${ic('search')}<input placeholder="Dish, category or SAC code"></div><div class="grow" style="flex:1"></div><button class="btn sm ghost">Expand all</button></div>
+  ${byCat.map((c,ci)=>`<div class="card mb16" style="padding:${ci<2?'16px 16px 6px':'14px 16px'}"><div class="row">${ic(ci<2?'chevron-down':'chevron-right')}<span class="h3">${c.name}</span><span class="sub">${c.ds.length} dishes</span><span style="margin-left:auto" class="sub">${c.qty} sold</span><b style="font-weight:500;min-width:90px;text-align:right">${inr(c.rev)}</b></div>
+    ${ci<2?`<table class="tbl mt12"><tr><th>Dish</th><th class="r">Price</th><th class="r">Sold</th><th class="r">Cancelled</th><th style="width:22%">Share of category</th><th class="r">Revenue</th></tr>${c.ds.sort((a,b)=>b.sold*b.price-a.sold*a.price).map((d,i)=>{const sh=Math.round(d.sold*d.price/c.rev*100);return `<tr><td><span class="row" style="gap:8px"><span class="veg ${d.veg?'':'nv'}"></span>${d.name}</span></td><td class="r muted">${inr(d.price)}</td><td class="r">${d.sold}</td><td class="r ${i===0?'down':'faint'}">${i===0?'1':'—'}</td><td><div class="row"><div class="bar" style="flex:1"><i style="width:${sh}%"></i></div><span class="sub" style="min-width:30px">${sh}%</span></div></td><td class="r" style="font-weight:500">${inr(d.sold*d.price)}</td></tr>`}).join('')}</table>`:''}</div>`).join('')}`;
+};
+
+SCREENS.menu = ()=>{
+  const list=DISHES.filter(d=>S.menuCat==='all'||d.cat===S.menuCat);const c=S.menuCat==='all'?{name:'All dishes'}:catOf(S.menuCat);
+  return `<div class="ph"><div><h1>${c.name}</h1><p>${list.length} dishes · ${list.filter(d=>!d.active).length} sold out · prices include GST at 5%</p></div><div class="acts"><button class="btn" onclick="openDrawer('category')">${ic('folder-plus')}New category</button><button class="btn pri" onclick="openDrawer('dish')">${ic('plus')}Add dish</button></div></div>
+  <div class="between mb16"><div class="chips"><button class="chip on">All</button><button class="chip">${ic('circle-dot','width:13px;color:var(--veg)')}Veg</button><button class="chip">${ic('circle-dot','width:13px;color:var(--nonveg)')}Non-veg</button><button class="chip">Sold out <span class="n">1</span></button></div><div class="row"><div class="searchbox">${ic('search')}<input placeholder="Search dishes"></div><div class="seg"><button class="${S.menuView==='grid'?'on':''}" onclick="set('menuView','grid')" aria-label="Grid">${ic('layout-grid')}</button><button class="${S.menuView==='list'?'on':''}" onclick="set('menuView','list')" aria-label="List">${ic('list')}</button></div></div></div>
+  ${S.menuView==='grid'?(S.menuCat==='all'?CATS:[catOf(S.menuCat)]).map(cat=>`<div class="section-t" style="margin-top:${cat===CATS[0]||S.menuCat!=='all'?0:28}px"><span class="h2">${cat.name.toLowerCase()}</span><span class="sub">${DISHES.filter(d=>d.cat===cat.id).length} dishes</span></div><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px">${DISHES.filter(d=>d.cat===cat.id).map(d=>`<div class="dish ${d.active?'':'off'}"><div class="img">${ic(cat.icon)}<span class="tag"><span class="veg ${d.veg?'':'nv'}"></span></span>${d.active?'':'<span class="tr pill bad">Sold out</span>'}</div><div class="meta"><span style="min-width:0"><b>${d.name}</b><small>${inr(d.price)} · ${d.sold} sold today</small></span><button class="add" onclick="openDrawer('dish',${d.id})" aria-label="Edit">${ic('pencil')}</button></div></div>`).join('')}</div>`).join('')
+  :`<div class="card" style="padding:8px 6px 4px"><table class="tbl"><tr><th>Dish</th><th>Category</th><th class="r">Price</th><th>Tax</th><th>Branches</th><th class="r">Sold today</th><th>Available</th><th></th></tr>${list.map(d=>`<tr><td><span class="row" style="gap:8px"><span class="veg ${d.veg?'':'nv'}"></span><b style="font-weight:500">${d.name}</b></span></td><td class="muted">${catOf(d.cat).name}</td><td class="r">${inr(d.price)}</td><td class="muted">Default 5%</td><td class="muted">All 2</td><td class="r">${d.sold}</td><td><span class="toggle ${d.active?'on':''}"></span></td><td class="r"><button class="icon-btn" onclick="openDrawer('dish',${d.id})" aria-label="Edit">${ic('pencil')}</button></td></tr>`).join('')}</table></div>`}`;
+};
+
+SCREENS.availability = ()=>`<div class="ph"><div><h1>Availability</h1><p>Turn a dish off when the kitchen runs out. Guests and bills update straight away.</p></div><div class="acts"><div class="searchbox">${ic('search')}<input placeholder="Search dishes"></div></div></div>
+  <div class="grid g2">${CATS.map(c=>`<div class="card"><div class="card-h">${ic(c.icon)}<span class="h3">${c.name}</span><span class="sub" style="margin-left:auto">${DISHES.filter(d=>d.cat===c.id&&d.active).length} of ${DISHES.filter(d=>d.cat===c.id).length} on</span></div>${DISHES.filter(d=>d.cat===c.id).map(d=>`<div class="list-row"><span class="veg ${d.veg?'':'nv'}"></span><span style="flex:1;${d.active?'':'color:var(--faint)'}">${d.name}</span><span class="sub">${inr(d.price)}</span><button class="toggle ${d.active?'on':''}" onclick="DISHES[${d.id}].active=!DISHES[${d.id}].active;render()" aria-label="Toggle ${d.name}"></button></div>`).join('')}</div>`).join('')}</div>`;
+
+SCREENS.menuqr = ()=>`<div class="ph"><div><h1>Menu QR</h1><p>A poster guests scan to see your menu. Changes show in the preview as you type.</p></div><div class="acts"><button class="btn">${ic('copy')}Copy link</button><button class="btn pri">${ic('download')}Download poster</button></div></div>
+  <div class="split" style="grid-template-columns:minmax(0,1fr) 420px"><div class="stack gap16">
+    <div class="card stack gap16"><span class="h3">Words on the poster</span><div class="grid g2"><div class="field"><label>Headline</label><input class="input" value="Scan for our menu"></div><div class="field"><label>Restaurant name</label><input class="input" value="Saffron Table"></div></div><div class="field"><label>Message</label><textarea class="input" rows="2">Browse dishes and prices. Call a server when you're ready to order.</textarea></div><div class="field"><label>Footer</label><input class="input" value="Free Wi-Fi: SaffronGuest"></div></div>
+    <div class="card stack gap12"><span class="h3">Colours</span><div class="row">${['#0B0B0A','#7A4B0A','#2C6B39','#2E4F9E','#8E3226'].map((c,i)=>`<button style="width:36px;height:36px;border-radius:50%;background:${c};outline:${i===1?'2px solid var(--ink)':'none'};outline-offset:3px" aria-label="Colour ${c}"></button>`).join('')}<button class="btn sm ghost" style="margin-left:auto">Reset</button></div></div>
+    <div class="card"><div class="between"><span class="stack"><span class="h3">Menu link</span><span class="mono muted mt8">reque.in/m/saffron-indiranagar</span></span><button class="btn sm">${ic('external-link')}Open</button></div></div>
+  </div>
+  <div class="tile" style="padding:24px"><div class="poster" style="background:#7A4B0A;color:#fff"><span class="brand-mark" style="background:#fff;color:#7A4B0A">S</span><span style="font:400 34px/1.05 var(--serif)">Scan for our menu</span><span style="opacity:.8;font-size:13px;max-width:260px">Browse dishes and prices. Call a server when you're ready to order.</span><div style="background:#fff;padding:12px;border-radius:14px">${qr(7,170)}</div><b style="font-weight:500">Saffron Table</b><span style="opacity:.7;font-size:12px">Free Wi-Fi: SaffronGuest</span></div></div></div>`;
+
+SCREENS.staff = ()=>`<div class="ph"><div><h1>Staff</h1><p>${STAFF.length} people across 2 branches. Each role decides which screens a person sees.</p></div><div class="acts"><div class="searchbox">${ic('search')}<input placeholder="Name or phone"></div><button class="btn pri" onclick="openDrawer('staff')">${ic('user-plus')}Add staff</button></div></div>
+  <div class="grid g4 mb16">${[['Owner','Everything',1],['Manager','All but setup',1],['Cashier','Billing and purchases',1],['Floor staff','Tables, orders, queue',3]].map(([r,s,n])=>`<div class="tile" style="padding:14px 16px"><div class="between"><b style="font-weight:500">${r}</b><span class="sub">${n}</span></div><div class="sub mt8">${s}</div></div>`).join('')}</div>
+  <div class="card" style="padding:8px 6px 4px"><table class="tbl"><tr><th>Name</th><th>Role</th><th>Branch</th><th>Can open</th><th>Last active</th><th>Status</th><th></th></tr>
+  ${STAFF.map(s=>`<tr><td><div class="who">${av(s.name)}<span><b style="font-weight:500">${s.name}</b><div class="sub">+91 ${s.phone}</div></span></div></td><td>${s.role}</td><td class="muted">${s.branch}</td><td><div class="chips">${s.access.map(a=>`<span class="pill">${a}</span>`).join('')}</div></td><td class="muted">${s.last==='Now'?'<span class="status s-ok"><span class="dot"></span>On shift</span>':s.last}</td><td>${s.on?'<span class="pill ok">Active</span>':'<span class="pill">Paused</span>'}</td><td class="r"><button class="icon-btn" onclick="openDrawer('staff','${s.name}')" aria-label="Edit">${ic('ellipsis')}</button></td></tr>`).join('')}</table></div>`;
+
+SCREENS.branches = ()=>`<div class="ph"><div><h1>Branches</h1><p>Each branch has its own tables, menu prices, printers and tax details.</p></div><div class="acts"><button class="btn pri" onclick="openDrawer('branchnew')">${ic('plus')}Add branch</button></div></div>
+  <div class="grid g3">${BRANCHES.map(b=>`<div class="card stack gap12"><div class="row"><span class="switcher" style="padding:0;border:0;width:auto"><span class="logo" style="width:44px;height:44px;border-radius:12px;font-size:14px">ST</span></span><span class="stack"><span class="h2">${b.name}</span><span class="sub">${b.addr}</span></span></div>
+    ${b.status==='live'?`<div class="grid g3" style="gap:8px">${[['Today',k(b.sales)],['Tables',b.tables],['Staff',b.staff]].map(([l,v])=>`<div class="tile" style="padding:10px 12px;border-radius:12px"><div class="sub">${l}</div><div class="mid">${v}</div></div>`).join('')}</div>
+    <div class="stack">${[['Billing and tax',b.gstin?'GSTIN '+b.gstin:'GSTIN missing','billcfg',!b.gstin],['Kitchen printers','1 printer · relay offline','printers',true],['Menu','30 dishes · 2 price overrides','menu',false]].map(([t,s,g,w])=>`<button class="list-row" style="width:100%;text-align:left" onclick="go('${g}')"><span style="flex:1"><span style="display:block">${t}</span><span class="sub ${w?'down':''}">${s}</span></span>${ic('chevron-right','color:var(--faint)')}</button>`).join('')}</div>`
+    :`<div class="tile stack gap8" style="border-radius:14px"><span class="pill warn" style="align-self:flex-start">Setting up · 2 of 5 done</span><div class="steps">${[1,1,0,0,0].map(o=>`<div class="${o?'on':''}"></div>`).join('')}</div><span class="sub">Next: add tables and a kitchen printer.</span></div><button class="btn pri">Continue setup</button>`}
+    <div class="row" style="margin-top:auto"><span class="status ${b.status==='live'?'s-ok':'s-warn'}"><span class="dot"></span>${b.status==='live'?'Live':'Not live yet'}</span><button class="btn sm ghost" style="margin-left:auto">${ic('image')}Logo</button><button class="btn sm ghost">${ic('pencil')}Edit</button></div></div>`).join('')}</div>`;
+
+SCREENS.billcfg = ()=>`<div class="ph"><div><h1>Billing and tax</h1><p>How bills are numbered, taxed and printed for Indiranagar.</p></div><div class="acts"><button class="btn">${ic('store')}Indiranagar${ic('chevron-down')}</button><button class="btn pri" onclick="toast('Billing settings saved')">Save changes</button></div></div>
+  <div class="split" style="grid-template-columns:minmax(0,1fr) 400px"><div class="stack gap16">
+    <div class="card"><div class="card-h"><span class="h3">GST scheme</span></div><div class="grid g2"><button class="plan on"><span class="between"><b style="font-weight:500">Regular</b>${ic('circle-check')}</span><span class="sub">Tax invoices with CGST and SGST. Customers can claim input credit.</span></button><button class="plan"><b style="font-weight:500">Composition</b><span class="sub">Bill of supply. No tax shown to customers; you pay a fixed rate on turnover.</span></button></div></div>
+    <div class="card stack gap16"><span class="h3">Registration</span><div class="grid g2"><div class="field"><label>GSTIN</label><input class="input mono" value="29ABCDE1234F1Z5"><span class="hint">15 characters. Checked against the state code.</span></div><div class="field"><label>FSSAI licence</label><input class="input mono" value="11226999000123"><span class="hint">Must be printed on food bills.</span></div><div class="field"><label>State</label><select class="input"><option>Karnataka (29)</option></select></div><div class="field"><label>Default SAC code</label><input class="input mono" value="996331"></div></div></div>
+    <div class="card stack gap12"><span class="h3">Tax and charges</span>${[['GST rate','5% (2.5% CGST + 2.5% SGST)',null],['Prices already include GST','Tax is worked out of the menu price',false],['Round bills to the nearest rupee','Adds a round-off line',true],['Service charge','Not applied',false],['Print customer QR orders automatically','Sends to the kitchen printer straight away',true]].map(([t,s,on])=>`<div class="list-row"><span style="flex:1"><span style="display:block">${t}</span><span class="sub">${s}</span></span>${on===null?`<button class="btn sm">Change</button>`:`<span class="toggle ${on?'on':''}"></span>`}</div>`).join('')}</div>
+    <div class="card stack gap16"><span class="h3">Receipt text</span><div class="field"><label>Header</label><input class="input" value="Thank you for dining with us"></div><div class="field"><label>Footer</label><input class="input" value="Follow us @saffrontable"></div></div>
+  </div><aside class="tile sticky" style="padding:22px 16px"><div class="between mb16"><span class="h3">Receipt preview</span><div class="seg"><button class="on">80 mm</button><button>58 mm</button></div></div>
+    <div class="receipt"><div class="c"><div class="tt">SAFFRON TABLE</div>Indiranagar, Bengaluru<br>Thank you for dining with us<br><br><b>TAX INVOICE</b><br>GSTIN 29ABCDE1234F1Z5<br>FSSAI 11226999000123</div><hr>
+    <div class="ln"><span>Item</span><span>Amt</span></div><hr><div class="ln"><span>1 × Paneer tikka</span><span>260.00</span></div><div class="ln"><span>2 × Malabar parotta</span><span>90.00</span></div><div class="ln"><span>1 × Mango lassi</span><span>120.00</span></div><hr>
+    <div class="ln"><span>Taxable value</span><span>470.00</span></div><div class="ln"><span>CGST 2.5%</span><span>11.75</span></div><div class="ln"><span>SGST 2.5%</span><span>11.75</span></div><div class="ln"><span>Round off</span><span>0.50</span></div><hr><div class="ln tt"><span>TOTAL</span><span>₹494.00</span></div><hr><div class="c">Follow us @saffrontable</div></div></aside></div>`;
+
+SCREENS.printers = ()=>`<div class="ph"><div><h1>Kitchen printers</h1><p>Where each kitchen ticket prints, and the small app that connects your printers to ReQue.</p></div><div class="acts"><button class="btn">${ic('radar')}Find printers</button><button class="btn pri" onclick="openDrawer('printer')">${ic('plus')}Add printer</button></div></div>
+  <div class="card" style="border-color:#EED6B0;background:#FFFBF3"><div class="row" style="align-items:flex-start;gap:14px"><span class="pill warn" style="width:36px;height:36px;padding:0;justify-content:center">${ic('unplug')}</span><span class="stack" style="flex:1"><span class="h3">The print relay isn't running</span><span class="sub mt8" style="max-width:640px">Kitchen tickets are saved and will print once it's back. Open the ReQue Print app on the billing computer, or install it there.</span><div class="row mt12"><button class="btn sm pri">${ic('download')}Download ReQue Print</button><button class="btn sm">Pairing code: <span class="mono" style="color:var(--ink)">482 917</span></button><span class="sub">Last seen 28 Nov, 23:41 · 6 tickets waiting</span></div></span></div></div>
+  <div class="section-t"><span class="h2">Printers</span><span class="sub">2 in Indiranagar</span></div>
+  <div class="grid g3">${[['Main kitchen','Network · 192.168.1.200','80 mm',true,'Hot food, biryani, starters'],['Coffee bar','USB · on billing PC','58 mm',false,'Coffee and tea, coolers']].map(([n,c,w,def,routes])=>`<div class="card stack gap12"><div class="between"><span class="row"><span class="pill" style="width:36px;height:36px;padding:0;justify-content:center">${ic('printer')}</span><span><b style="font-weight:500">${n}</b><div class="sub">${c}</div></span></span>${def?'<span class="pill ink">Default</span>':''}</div><div class="row"><span class="status s-off"><span class="dot"></span>Waiting for relay</span><span class="sub" style="margin-left:auto">${w} paper</span></div><div class="sub">Prints: ${routes}</div><div class="row"><button class="btn sm" style="flex:1;justify-content:center">${ic('send')}Test print</button><button class="btn sm">${ic('pencil')}Edit</button></div></div>`).join('')}
+  <button class="drop" onclick="openDrawer('printer')"><span>${ic('plus','width:22px;height:22px')}</span><span>Add another printer</span></button></div>
+  <div class="section-t"><span class="h2">Which tickets go where</span></div>
+  <div class="card" style="padding:8px 6px 4px"><table class="tbl"><tr><th>Menu category</th><th>Prints at</th><th>Copies</th></tr>${CATS.map(c=>`<tr><td><span class="row">${ic(c.icon)}${c.name}</span></td><td><button class="btn sm">${['coffee','coolers'].includes(c.id)?'Coffee bar':'Main kitchen'}${ic('chevron-down')}</button></td><td class="muted">1</td></tr>`).join('')}</table></div>`;
+
+SCREENS.qrcodes = ()=>`<div class="ph"><div><h1>Queue and table QR</h1><p>Guests scan the queue poster to join the waitlist, or a table stand to order from their seat.</p></div><div class="acts"><button class="btn pri">${ic('printer')}Print all</button></div></div>
+  <div class="grid" style="grid-template-columns:minmax(0,1fr) minmax(0,2fr)"><div class="tile stack gap12"><span class="h3">Queue poster</span><div class="poster" style="background:var(--ink);color:#fff"><span style="font:400 30px/1.05 var(--serif)">Join the queue</span><span style="opacity:.75;font-size:13px">Scan, add your name, and we'll call you when your table is ready.</span><div style="background:#fff;padding:10px;border-radius:12px">${qr(3,150)}</div><span style="opacity:.7;font-size:12px">Saffron Table · Indiranagar</span></div><button class="btn block" style="height:38px">${ic('download')}Download A4 poster</button></div>
+  <div class="tile"><div class="between mb16"><span class="h3">Table stands</span><span class="sub">18 stands · 2 printed this month</span></div><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px">${TABLES.map((t,i)=>`<div style="background:var(--panel);border-radius:14px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:6px">${qr(20+i,84)}<b style="font-weight:500">${t.label}</b><span class="sub">${t.floor}</span></div>`).join('')}</div></div></div>`;
+
+/* ---------- super admin ---------- */
+SCREENS['sa-overview'] = ()=>`<div class="ph"><div><h1>Platform</h1><p>Every restaurant on ReQue, live.</p></div><div class="acts"><div class="seg"><button class="on">Today</button><button>7 days</button><button>30 days</button></div></div></div>
+  <div class="grid g5">${[['Restaurants','42','+3 this week'],['Live branches','67','5 offline now'],['In queues now','184','across 23 branches'],['Bills today','6,240',inr(3584200)+' billed'],['Devices online','131','12 relays offline']].map(([l,v,s])=>`<div class="tile kpi" style="min-height:110px"><div class="lbl">${l}</div><div class="big">${v}</div><div class="foot muted">${s}</div></div>`).join('')}</div>
+  <div class="grid mt16" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr)"><div class="card"><div class="card-h"><span class="h3">Bills across the platform</span></div>${lineChart({a:DAYS30.map(d=>d.sales*70),labels:DAYS30.map(d=>d.d.getDate()+' Nov'),aName:'Billed value'})}</div>
+  <div class="card"><div class="card-h"><span class="h3">Waiting for approval</span><span class="pill warn">2</span></div>${RESTAURANTS.filter(r=>r.status==='pending').map(r=>`<div class="list-row">${av(r.name)}<span style="flex:1"><b style="font-weight:500">${r.name}</b><div class="sub">${r.owner} · ${r.city} · ${r.plan}</div></span></div><div class="row" style="padding:0 0 12px 38px"><button class="btn sm pri" onclick="toast('${r.name} approved')">Approve</button><button class="btn sm">Reject</button></div>`).join('')}
+  <div class="sep"></div><div class="h3 mb8">Plans</div>${[['Queue, tables and billing',24],['Tables and billing',12],['Billing only',6]].map(([p,n])=>`<div class="list-row"><span style="flex:1">${p}</span><b style="font-weight:500">${n}</b></div>`).join('')}</div></div>`;
+SCREENS['sa-restaurants'] = ()=>`<div class="ph"><div><h1>Restaurants</h1><p>${RESTAURANTS.length} shown · approve sign-ups, change plans, lock accounts.</p></div><div class="acts"><div class="searchbox">${ic('search')}<input placeholder="Name, owner or city"></div></div></div>
+  <div class="seg mb16"><button class="on">All <span class="n">7</span></button><button>Waiting <span class="n">2</span></button><button>Active <span class="n">4</span></button><button>Locked <span class="n">1</span></button></div>
+  <div class="card" style="padding:8px 6px 4px"><table class="tbl"><tr><th>Restaurant</th><th>City</th><th class="r">Branches</th><th>Plan</th><th class="r">Billed today</th><th>Joined</th><th>Status</th><th></th></tr>${RESTAURANTS.map(r=>`<tr><td><div class="who">${av(r.name)}<span><b style="font-weight:500">${r.name}</b><div class="sub">${r.owner}</div></span></div></td><td class="muted">${r.city}</td><td class="r">${r.branches}</td><td>${r.plan}</td><td class="r">${r.gmv?inr(r.gmv):'—'}</td><td class="muted">${r.since}</td><td>${{active:'<span class="pill ok">Active</span>',pending:'<span class="pill warn">Waiting</span>',locked:'<span class="pill bad">Locked</span>'}[r.status]}</td><td class="r">${r.status==='pending'?'<button class="btn sm pri">Approve</button>':`<button class="icon-btn" aria-label="More">${ic('ellipsis')}</button>`}</td></tr>`).join('')}</table></div>`;
+SCREENS['sa-packages'] = ()=>`<div class="ph"><div><h1>Packages</h1><p>What each plan switches on. Overrides per restaurant live on the restaurant.</p></div></div>
+  <div class="grid g3">${[['Billing only',6,['Counter billing','Menu','Purchases','Item sales']],['Tables and billing',12,['Everything in Billing only','Floor and tables','QR table ordering','Kitchen printers']],['Queue, tables and billing',24,['Everything in Tables and billing','Waitlist and QR join','Queue to table seating','Queue analytics']]].map(([n,c,f],i)=>`<div class="card stack gap12" ${i===2?'style="border-color:var(--ink)"':''}><div class="between"><span class="h2">${n}</span><span class="pill">${c} restaurants</span></div>${f.map(x=>`<span class="row">${ic('check','color:var(--ok)')}${x}</span>`).join('')}<button class="btn sm" style="align-self:flex-start;margin-top:8px">Edit features</button></div>`).join('')}</div>`;
+SCREENS['sa-audit'] = ()=>`<div class="ph"><div><h1>Audit log</h1><p>Sensitive actions across the platform.</p></div><div class="acts"><div class="searchbox">${ic('search')}<input placeholder="Person, action or ID"></div><button class="btn">${ic('download')}Export</button></div></div>
+  <div class="card" style="padding:8px 6px 4px"><table class="tbl"><tr><th>Time</th><th>Who</th><th>Action</th><th>On</th><th>Details</th></tr>${AUDIT.map(([t,w,a,o,d])=>`<tr><td class="muted">${t}</td><td><div class="who">${av(w)}${w}</div></td><td><span class="pill ${a.includes('void')||a.includes('lock')||a.includes('failed')?'bad':a.includes('approve')?'ok':''} mono">${a}</span></td><td>${o}</td><td class="muted">${d}</td></tr>`).join('')}</table></div>`;
+
+/* ---------- sign-in flow ---------- */
+const authArt=()=>`<div style="width:78%;max-width:560px;display:flex;flex-direction:column;gap:12px"><div class="card" style="box-shadow:0 30px 60px rgba(0,0,0,.08)"><div class="between mb16"><span class="h2">Floor right now</span><span class="live"><span class="dot"></span>Live</span></div><div class="floor-mini">${TABLES.slice(0,12).map(t=>`<div class="fm ${t.status==='occ'?'occ':t.status==='bil'?'bil':''}">${t.label}<small>${t.status==='occ'?t.mins+'m':t.seats+' seats'}</small></div>`).join('')}</div></div><div class="grid g2" style="gap:12px"><div class="card"><div class="sub">Net sales today</div><div class="big">${inr(48260)}</div></div><div class="card"><div class="sub">Queue</div><div class="big">3 waiting</div></div></div></div>`;
+SCREENS.login = ()=>`<div class="auth"><div class="auth-l"><div class="brand" style="padding:0">${'<span class="brand-mark">R</span>'}ReQue</div><div style="margin:auto 0;max-width:380px" class="stack gap16"><h1 style="font:400 44px/1.05 var(--serif)">Welcome back</h1><p class="muted" style="margin-top:-6px">Sign in to run your floor, bills and kitchen.</p>
+  <div class="seg" style="width:100%"><button class="on" style="flex:1;justify-content:center">Owner or manager</button><button style="flex:1;justify-content:center">Staff</button></div>
+  <div class="field"><label>Email</label><input class="input" placeholder="you@restaurant.in"></div><div class="field"><label class="between">Password <a class="sub" href="#">Forgot it?</a></label><input class="input" type="password" placeholder="••••••••"></div>
+  <button class="btn pri block" onclick="setRole('admin')">Sign in</button><p class="sub">New to ReQue? <a href="#" onclick="S.screen='onboarding';render();return false" style="color:var(--ink);text-decoration:underline">Register your restaurant</a></p></div><span class="sub">© 2026 ReQue</span></div><div class="auth-r">${authArt()}</div></div>`;
+SCREENS.onboarding = ()=>`<div class="auth"><div class="auth-l"><div class="between"><div class="brand" style="padding:0"><span class="brand-mark">R</span>ReQue</div><span class="sub">Step ${S.onbStep} of 3</span></div><div style="margin:auto 0;max-width:460px;width:100%" class="stack gap16"><div class="steps">${[1,2,3].map(i=>`<div class="${i<=S.onbStep?'on':''}"></div>`).join('')}</div>
+  ${S.onbStep===1?`<h1 style="font:400 40px/1.05 var(--serif)">Your restaurant</h1><div class="field"><label>Restaurant name</label><input class="input" value="Saffron Table"></div><div class="grid g2"><div class="field"><label>Your name</label><input class="input" value="Arjun Menon"></div><div class="field"><label>Phone</label><input class="input" placeholder="98450 00000"></div></div><div class="field"><label>Email</label><input class="input" placeholder="you@restaurant.in"></div>`
+  :S.onbStep===2?`<h1 style="font:400 40px/1.05 var(--serif)">Pick how you'll use ReQue</h1><p class="muted" style="margin-top:-6px">You can change this later.</p>${[['billing','Billing only','Counter bills, menu, purchases and sales reports.'],['tables','Tables and billing','Everything above, plus a live floor, QR table ordering and kitchen printers.'],['full','Queue, tables and billing','Everything, plus a waitlist guests join by QR.']].map(([id,n,s])=>`<button class="plan ${S.plan===id?'on':''}" onclick="set('plan','${id}')"><span class="between"><b style="font-weight:500">${n}</b>${S.plan===id?ic('circle-check'):''}</span><span class="sub">${s}</span></button>`).join('')}`
+  :`<h1 style="font:400 40px/1.05 var(--serif)">Your first branch</h1><div class="field"><label>Branch name</label><input class="input" value="Indiranagar"></div><div class="field"><label>Address</label><textarea class="input" rows="2">12th Main Rd, Indiranagar, Bengaluru</textarea></div><div class="grid g2"><div class="field"><label>Tables</label><input class="input" value="18"></div><div class="field"><label>GSTIN (optional)</label><input class="input mono" placeholder="29ABCDE1234F1Z5"></div></div>`}
+  <div class="row"><button class="btn" onclick="S.onbStep=Math.max(1,S.onbStep-1);render()">Back</button><button class="btn pri" style="flex:1;justify-content:center" onclick="if(S.onbStep<3){S.onbStep++;render()}else{S.screen='pending';render()}">${S.onbStep<3?'Continue':'Send for approval'}</button></div></div><span></span></div><div class="auth-r">${authArt()}</div></div>`;
+SCREENS.pending = ()=>`<div class="auth"><div class="auth-l"><div class="brand" style="padding:0"><span class="brand-mark">R</span>ReQue</div><div style="margin:auto 0;max-width:420px" class="stack gap16"><span class="pill warn" style="align-self:flex-start">${ic('hourglass','width:13px;height:13px')}Waiting for approval</span><h1 style="font:400 44px/1.05 var(--serif)">You're almost in</h1><p class="muted">We're checking Saffron Table's details. This usually takes under a day. We'll email you as soon as it's done.</p><div class="tile stack gap8">${[['Restaurant details',1],['Plan chosen',1],['First branch',1],['Approval by ReQue',0]].map(([t,d])=>`<span class="row">${ic(d?'circle-check':'circle-dashed',d?'color:var(--ok)':'color:var(--faint)')}${t}</span>`).join('')}</div><button class="btn" onclick="setRole('auth')">Back to sign in</button></div><span></span></div><div class="auth-r">${authArt()}</div></div>`;
+
+/* ---------- screen index ---------- */
+SCREENS.index = ()=>{const grp=[['Admin','admin',NAV.admin.flatMap(g=>g.items).flatMap(([id,l,i,o={}])=>Array.isArray(o.sub)?o.sub.map(([s,sl])=>[s,l+' · '+sl,i]):[[id,l,i]])],['Staff','staff',NAV.staff.flatMap(g=>g.items)],['Super admin','superadmin',NAV.superadmin.flatMap(g=>g.items)],['Sign-in flow','auth',[['login','Sign in','log-in'],['onboarding','Register a restaurant','store'],['pending','Waiting for approval','hourglass']]]];
+  return `<div style="max-width:1180px;margin:0 auto;padding:48px 28px 120px"><div class="brand" style="padding:0 0 28px"><span class="brand-mark">R</span>ReQue redesign</div><h1 style="font:400 56px/1 var(--serif)">Every screen, one style</h1><p class="muted mt12" style="max-width:640px;font-size:15px">A working mock-up of the ReQue admin, staff and platform screens with sample data. Click any card, or use the bar at the bottom to switch roles.</p>
+  <div class="section-t"><span class="h2">Style</span></div><div class="grid g4">
+    <div class="tile"><div class="sub mb8">Type</div><div style="font:400 36px/1 var(--serif)">Instrument Serif</div><div class="mt8">Geist for interface text</div><div class="mono muted mt8">Geist Mono for IDs</div></div>
+    <div class="tile"><div class="sub mb8">Surfaces</div><div class="grid g3" style="gap:6px"><div class="swatch" style="background:var(--shell);border:1px solid var(--line)"></div><div class="swatch" style="background:#fff;border:1px solid var(--line)"></div><div class="swatch" style="background:var(--tile-2)"></div></div><div class="sub mt8">Shell, panel, tile</div></div>
+    <div class="tile"><div class="sub mb8">Status, the only colour</div><div class="stack gap8"><span class="status s-ok"><span class="dot"></span>Free, paid, done</span><span class="status s-bad"><span class="dot"></span>Occupied, unpaid, late</span><span class="status s-warn"><span class="dot"></span>Needs action, on credit</span><span class="status s-off"><span class="dot"></span>Off, voided</span></div></div>
+    <div class="tile"><div class="sub mb8">Controls</div><div class="stack gap8" style="align-items:flex-start"><button class="btn pri sm">One black action</button><button class="btn sm">Everything else</button><div class="seg"><button class="on">On</button><button>Off</button></div></div></div></div>
+  ${grp.map(([g,role,items])=>`<div class="section-t"><span class="h2">${g}</span><span class="sub">${items.length} screens</span></div><div class="grid g4">${items.map(([id,l,i])=>`<button class="gallery-card" onclick="S.role='${role}';go('${id}')"><span class="ico">${ic(i)}</span><b style="font-weight:500">${l}</b><span class="sub">#/${role}/${id.split(':')[0]}</span></button>`).join('')}</div>`).join('')}</div>`};
+
+/* =====================================================================
+   drawers — quick actions available from anywhere
+   ===================================================================== */
+const sel=(opts)=>`<select class="input">${opts.map(o=>`<option>${o}</option>`).join('')}</select>`;
+const DRAWERS = {
+  quick:()=>({t:'Create',b:`${[['receipt','New bill','Counter or table bill',"closeDrawer();go('pos')"],['shopping-basket','Add purchase','Stock, supplies or an expense',"openDrawer('purchase')"],['armchair','Seat guests','Walk-in or from the queue',"openDrawer('seat')"],['hand-coins','Pay a vendor','Settle what you owe',"openDrawer('payvendor')"],['minus-circle','Cash pay-out','Petty cash from the drawer',"openDrawer('cashout')"],['utensils','Add dish','New item on the menu',"openDrawer('dish')"],['user-plus','Add staff','Invite by phone',"openDrawer('staff')"]].map(([i,t,s,fn])=>`<button class="qa" style="flex-direction:row;align-items:center;min-height:0" onclick="${fn}"><span class="ico">${ic(i)}</span><span><b>${t}</b><small>${s}</small></span></button>`).join('')}`}),
+  purchase:()=>({t:'Add purchase',b:`<div class="field"><label>Item</label><input class="input" placeholder="Onions" autofocus></div><div class="chips">${BUY_AGAIN.slice(0,4).map(b=>`<button class="chip">${b[0]}</button>`).join('')}</div><div class="grid g3"><div class="field"><label>Quantity</label><input class="input" value="10"></div><div class="field"><label>Unit</label>${sel(['kg','l','pc','pack','dozen'])}</div><div class="field"><label>Rate</label><input class="input" value="38"></div></div><div class="grid g2"><div class="field"><label>Category</label>${sel(Object.values(PCATS).map(c=>c[0]))}</div><div class="field"><label>Vendor</label>${sel(VENDORS.map(v=>v.name).concat('No vendor'))}</div></div><div class="field"><label>Payment</label><div class="seg" style="width:100%"><button class="on" style="flex:1;justify-content:center">Paid now</button><button style="flex:1;justify-content:center">On credit</button></div></div><div class="field"><label>Bill or receipt number</label><input class="input" placeholder="Optional"></div><div class="tile between" style="padding:14px"><span class="muted">Total</span><span class="mid">${inr(380)}</span></div>`,f:`<button class="btn" onclick="closeDrawer()">Cancel</button><button class="btn pri" style="flex:1;justify-content:center" onclick="done('Purchase added')">Add purchase</button>`}),
+  seat:(name)=>({t:'Seat guests',b:`<div class="field"><label>Guest</label><input class="input" value="${name||''}" placeholder="Name or Walk-in"></div><div class="field"><label>Party size</label><div class="seg" style="width:100%">${[1,2,3,4,5,6,'8+'].map((n,i)=>`<button class="${i===3?'on':''}" style="flex:1;justify-content:center">${n}</button>`).join('')}</div></div><div class="field"><label>Table</label><div class="grid" style="grid-template-columns:repeat(4,1fr);gap:8px">${TABLES.filter(t=>t.status==='free').map((t,i)=>`<button class="ttile ${i===2?'sel':''}" style="min-height:64px;padding:10px"><b style="font-weight:500;font-size:16px">${t.label}</b><span class="sub">${t.seats} seats</span></button>`).join('')}</div></div>`,f:`<button class="btn" onclick="closeDrawer()">Cancel</button><button class="btn pri" style="flex:1;justify-content:center" onclick="done('Seated at T6')">Seat at T6</button>`}),
+  addqueue:()=>({t:'Add to queue',b:`<div class="field"><label>Name</label><input class="input" placeholder="Guest name"></div><div class="field"><label>Phone</label><input class="input" placeholder="For the 'table ready' SMS"></div><div class="field"><label>Party size</label><div class="seg" style="width:100%">${[1,2,3,4,5,6,'8+'].map((n,i)=>`<button class="${i===1?'on':''}" style="flex:1;justify-content:center">${n}</button>`).join('')}</div></div><div class="field"><label>Note</label><input class="input" placeholder="High chair, wheelchair access…"></div><div class="tile sub">Estimated wait for 2 guests: about 10 minutes.</div>`,f:`<button class="btn pri block" onclick="done('Added as #22')">Add as #22</button>`}),
+  payvendor:(name)=>{const v=VENDORS.find(x=>x.name===name)||VENDORS[0];return {t:'Pay a vendor',b:`<div class="field"><label>Vendor</label>${sel([v.name,...VENDORS.filter(x=>x!==v&&x.due).map(x=>x.name)])}</div><div class="tile stack gap8"><div class="sumline"><span>Opening balance</span><span>${inr(v.opening)}</span></div><div class="sumline"><span>Bought this month</span><span>${inr(v.month)}</span></div><div class="sumline"><span>Already paid</span><span>− ${inr(v.paid)}</span></div><div class="sep" style="margin:4px 0"></div><div class="between"><span class="muted">Due now</span><span class="mid">${inr(v.due)}</span></div></div><div class="field"><label>Amount</label><input class="input" value="${v.due}"></div><div class="field"><label>Paid by</label><div class="seg" style="width:100%">${['Cash','UPI','Bank transfer'].map((m,i)=>`<button class="${i===1?'on':''}" style="flex:1;justify-content:center">${m}</button>`).join('')}</div></div><div class="field"><label>Reference</label><input class="input" placeholder="UPI or bank reference"></div>`,f:`<button class="btn" onclick="closeDrawer()">Cancel</button><button class="btn pri" style="flex:1;justify-content:center" onclick="done('Paid ${v.name}')">Pay ${inr(v.due)}</button>`}},
+  cashout:()=>({t:'Cash pay-out',b:`<p class="muted">Money taken from the drawer for something other than a purchase.</p><div class="field"><label>Amount</label><input class="input" placeholder="₹0"></div><div class="field"><label>Reason</label>${sel(['Petty expense','Staff advance','Owner withdrawal','Other'])}</div><div class="field"><label>Note</label><input class="input"></div>`,f:`<button class="btn pri block" onclick="done('Pay-out recorded')">Record pay-out</button>`}),
+  closeday:()=>({t:'Close the day',b:`<div class="tile stack gap8"><div class="h3 mb8">Cash drawer · 29 Nov</div><div class="sumline"><span>Opening balance</span><span>${inr(5000)}</span></div><div class="sumline"><span>Cash sales</span><span>+ ${inr(8264)}</span></div><div class="sumline"><span>Cash paid out</span><span>− ${inr(1696)}</span></div><div class="sep" style="margin:4px 0"></div><div class="between"><span class="muted">Expected</span><span class="mid">${inr(11568)}</span></div></div><div class="field"><label>Cash counted</label><input class="input" value="11,510"></div><div class="pill warn" style="height:auto;padding:8px 12px;border-radius:10px">${ic('triangle-alert','width:14px')}${inr(58)} short. Add a note so the owner knows why.</div><div class="field"><label>Note</label><input class="input" placeholder="Reason for the difference"></div><div class="field"><label>Leave in drawer for tomorrow</label><input class="input" value="5,000"></div><div class="tile stack gap8"><span class="row">${ic('circle-check','color:var(--ok)')}All 84 bills settled or noted</span><span class="row">${ic('circle-check','color:var(--ok)')}Purchases logged (12)</span><span class="row">${ic('circle-alert','color:var(--warn)')}3 bills still unpaid</span></div>`,f:`<button class="btn" onclick="closeDrawer()">Cancel</button><button class="btn pri" style="flex:1;justify-content:center" onclick="done('Day closed. Summary sent to your email')">Close day</button>`}),
+  payment:(i=S.invoice)=>{const v=INVOICES[i]||INVOICES[0];return {t:'Take payment',b:`<div class="tile between"><span><span class="mono">${v.no}</span><div class="sub">${v.where} · ${v.cust}</div></span><span class="mid">${inr(v.amt)}</span></div><div class="field"><label>Method</label><div class="grid g4" style="gap:8px">${[['UPI','smartphone'],['Cash','banknote'],['Card','credit-card'],['Split','split']].map(([m,ico],j)=>`<button class="plan ${j===0?'on':''}" style="align-items:center;padding:12px">${ic(ico)}${m}</button>`).join('')}</div></div><div class="tile" style="display:grid;place-items:center;gap:8px;padding:20px">${qr(99,150)}<span class="sub">Guest scans to pay ${inr(v.amt)}</span></div><div class="field"><label>UPI reference</label><input class="input" placeholder="Optional"></div>`,f:`<button class="btn pri block" onclick="done('Payment recorded')">Mark ${inr(v.amt)} paid</button>`}},
+  dish:(id)=>{const d=id!=null?DISHES[id]:{name:'',price:'',veg:true,cat:'mains',active:true};return {t:id!=null?'Edit dish':'Add dish',b:`<div class="drop" style="min-height:130px">${ic('image-plus','width:24px;height:24px')}<span>Add a photo</span><span class="hint">Square, at least 600 px</span></div><div class="field"><label>Name</label><input class="input" value="${esc(d.name)}"></div><div class="grid g2"><div class="field"><label>Price</label><input class="input" value="${d.price}"></div><div class="field"><label>Category</label>${sel(CATS.map(c=>c.name))}</div></div><div class="field"><label>Type</label><div class="seg" style="width:100%"><button class="${d.veg?'on':''}" style="flex:1;justify-content:center"><span class="veg"></span>Veg</button><button class="${d.veg?'':'on'}" style="flex:1;justify-content:center"><span class="veg nv"></span>Non-veg</button></div></div><div class="field"><label>Description</label><textarea class="input" rows="2" placeholder="Shown on the guest menu"></textarea></div><div class="list-row"><span style="flex:1">Available now<div class="sub">Turn off when sold out</div></span><span class="toggle ${d.active?'on':''}"></span></div><div class="list-row"><span style="flex:1">Tax<div class="sub">Uses the branch default, 5%</div></span><button class="btn sm">Change</button></div><div class="list-row"><span style="flex:1">Branches<div class="sub">Indiranagar, Koramangala</div></span><button class="btn sm">Change</button></div>`,f:`${id!=null?`<button class="btn danger">${ic('trash-2')}</button>`:''}<button class="btn" onclick="closeDrawer()">Cancel</button><button class="btn pri" style="flex:1;justify-content:center" onclick="done('Dish saved')">Save dish</button>`}},
+  category:()=>({t:'New category',b:`<div class="field"><label>Name</label><input class="input" placeholder="Chef's specials"></div><div class="field"><label>Prints at</label>${sel(['Main kitchen','Coffee bar'])}</div>`,f:`<button class="btn pri block" onclick="done('Category added')">Add category</button>`}),
+  staff:(name)=>({t:name?'Edit staff':'Add staff',b:`<div class="field"><label>Name</label><input class="input" value="${name||''}"></div><div class="field"><label>Phone</label><input class="input" placeholder="They sign in with an OTP"></div><div class="field"><label>Branch</label>${sel(['Indiranagar','Koramangala','All branches'])}</div><div class="field"><label>Role</label><div class="stack gap8">${[['Floor staff','Tables, orders and queue'],['Cashier','Billing and purchases'],['Kitchen','Orders only'],['Manager','Everything except setup']].map(([r,s],i)=>`<button class="plan ${i===0?'on':''}"><span class="between"><b style="font-weight:500">${r}</b>${i===0?ic('circle-check'):''}</span><span class="sub">${s}</span></button>`).join('')}</div></div>`,f:`${name?`<button class="btn danger">Remove</button>`:''}<button class="btn pri" style="flex:1;justify-content:center" onclick="done('${name?'Saved':'Invite sent'}')">${name?'Save':'Send invite'}</button>`}),
+  table:()=>({t:'Add table',b:`<div class="grid g2"><div class="field"><label>Label</label><input class="input" value="T9"></div><div class="field"><label>Seats</label><input class="input" value="4"></div></div><div class="field"><label>Floor</label><div class="seg" style="width:100%">${['Main','Terrace','Bar','New floor'].map((f,i)=>`<button class="${i===0?'on':''}" style="flex:1;justify-content:center">${f}</button>`).join('')}</div></div><div class="tile row">${qr(55,70)}<span class="sub">A QR stand is made for every table. Print it from Queue and table QR.</span></div>`,f:`<button class="btn pri block" onclick="done('Table T9 added')">Add table</button>`}),
+  printer:()=>({t:'Add printer',b:`<div class="field"><label>Name</label><input class="input" placeholder="Tandoor counter"></div><div class="field"><label>Connected by</label><div class="grid g2" style="gap:8px">${[['Network','wifi'],['USB','usb'],['Bluetooth','bluetooth'],['Find it for me','radar']].map(([m,i],j)=>`<button class="plan ${j===0?'on':''}" style="flex-direction:row;align-items:center">${ic(i)}${m}</button>`).join('')}</div></div><div class="grid g2"><div class="field"><label>IP address</label><input class="input mono" placeholder="192.168.1.201"></div><div class="field"><label>Paper</label>${sel(['80 mm','58 mm'])}</div></div>`,f:`<button class="btn" onclick="closeDrawer()">Cancel</button><button class="btn pri" style="flex:1;justify-content:center" onclick="done('Printer added')">Add printer</button>`}),
+  branch:()=>({t:'Switch branch',b:BRANCHES.map(b=>`<button class="plan ${S.branch===b.id?'on':''}" onclick="S.branch='${b.id}';closeDrawer();render()"><span class="between"><b style="font-weight:500">${b.name}</b>${b.status==='live'?`<span class="sub">${k(b.sales)} today</span>`:'<span class="pill warn">Setting up</span>'}</span><span class="sub">${b.addr}</span></button>`).join('')+`<button class="plan"><b style="font-weight:500">All branches</b><span class="sub">Combined reports only</span></button>`}),
+  branchnew:()=>({t:'Add branch',b:`<div class="field"><label>Branch name</label><input class="input" placeholder="Whitefield"></div><div class="field"><label>Address</label><textarea class="input" rows="2"></textarea></div><div class="field"><label>Copy settings from</label>${sel(['Indiranagar','Koramangala','Start empty'])}</div><div class="tile sub">Menu, tax settings and printer routes are copied. Tables and staff are not.</div>`,f:`<button class="btn pri block" onclick="done('Branch created')">Create branch</button>`}),
+};
+
+/* =====================================================================
+   boot
+   ===================================================================== */
+function fromHash(){const [,role,screen]=(location.hash||'').split('/');if(role&&screen){S.role=role;S.screen=screen}else{S.role='index';S.screen='index'}}
+window.addEventListener('hashchange',()=>{fromHash();render()});
+fromHash();render();
+</script>
+</body>
+</html>
